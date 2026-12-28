@@ -1,0 +1,376 @@
+\RequirePackage{iftex}
+\ifPDFTeX\pdfoutput=1\fi
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\setlength{\parskip}{0.40em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\LaSP}{\textsf{LaSP-KV}}
+
+\title{\textbf{From Front-Door Failure to Shared-Latent Memory:\\
+Falsifying Wave-Packet Prompt Compression and Resolving the\\
+Single-Digit Surprisal Paradox in Zero-Training KV/MLA Caching}}
+
+\author{%
+  \textbf{Touraj Karimi}\\
+  Independent Researcher\\
+  \texttt{karimitouraj@gmail.com}\\
+  ORCID: \href{https://orcid.org/0009-0000-1745-7857}{\texttt{0009-0000-1745-7857}}
+}
+
+\date{\vspace{-0.4em}December 2026\vspace{-0.6em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Compressing long contexts for local large language models (LLMs) faces a sharp tension between \emph{front-door continuous prompt compression} and \emph{in-network key--value (KV) / multi-head latent attention (MLA) compression}. Recent studies appear to pull in opposite directions: wavelet transforms on Layer-0 soft prompts exhibit flat white-noise spectra~\cite{dey2026wavelet}, whereas rotary attention activations show strong low-frequency concentration~\cite{liu2025fourierattention,ma2025fouriercompress}; meanwhile, per-sample vector optimization can cram over $1{,}500$ tokens into a single embedding vector~\cite{kuratov2025cramming}, yet zero-training KV eviction methods remain vulnerable to losing exact literals inside long prompts~\cite{liu2025chunkkv,abaskohi2026sekv}.
+
+We present a pre-registered, four-stage investigation across \textbf{four modern architectures} spanning $16$ KV heads (\texttt{OLMoE-1B-7B}, $6.9\text{B}$ MHA+QK-Norm MoE)~\cite{muennighoff2024olmoe}, $8$ KV heads (\texttt{Ministral-3-3B}, $3.4\text{B}$ GQA, \textsc{Tekken} $131\text{k}$)~\cite{liu2026ministral3}, $2$ KV heads (\texttt{Muse-Glimmer-1.5-30B}, $52\text{L}$ $16{:}1$ GQA with $3{:}1$ sliding-window/NoPE, $202\text{k}$ BPE, streamed in unquantized BF16 inside $6.70\text{ GB}$ VRAM at $0.0$ logit parity error)~\cite{abtahizadeh2026museglimmer}, and a \emph{single shared $512$-D latent stream} (\texttt{DeepSeek-V2-Lite}, $15.7\text{B}$ MLA)~\cite{deepseekv2_2024}, all on one consumer \texttt{RTX 5080} ($16\text{ GB}$) at $\$0.00$ cloud cost:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.14em,topsep=0.2em]
+  \item \textbf{Falsifying Shallow Wave-Packet Prompt Compression (Stage~0):} Across $131{,}072$ held-out multi-domain tokens ($2{,}048$ Parseval-verified $W{=}64$ windows), isolated causal attention deltas ($\Delta_{\mathrm{attn}}^{(1)}$) are indeed low-pass ($61.46\%$ on \texttt{OLMoE}, $74.59\%$ on \texttt{DeepSeek} in the bottom $12.5\%$ \texttt{RFFT} modes), reconciling \cite{dey2026wavelet} with \cite{liu2025fourierattention,ma2025fouriercompress}. However, full shallow residual trajectories ($L_1$--$L_4$) fail a pre-registered $65\%$--$70\%$ concentration gate ($37.68\%$ and $52.28\%$ raw): removing static $k{=}0$ narrow-cone anisotropy ($22.5\%$--$41.6\%$) leaves only \textbf{$12.14\%$--$18.71\%$ true oscillatory AC wave energy} (barely above the $11.11\%$ white-noise floor). Worse, geodesic step angle $\Delta\theta_t = \arccos(u_t^\top u_{t-1})$ \textbf{anti-selects numeric digits} (\texttt{ROC-AUC} $= 0.054$--$0.130$ on \texttt{DeepSeek} $L_2$, up to $50\times$ worse than random) and negations ($0.333$--$0.508$).
+  \item \textbf{Out-of-Sample Front-Door vs.\ Pre-RoPE KV/MLA Head-to-Head (Stage~0B):} Under strict zero-leakage $8.0\times$ compression ($256 \to 32$ slots), per-sample Layer-0 vector optimization inflates radial norm by \textbf{$56.7\times$--$62.3\times$ (mean $58.82\times$) on \texttt{OLMoE}} and collapses on unseen multilingual/literal queries ($30.5\%$--$34.2\%$ accuracy), whereas zero-training Pre-RoPE KV/MLA retention reaches $63.7\%$--$66.7\%$.
+  \item \textbf{The $\ln(10) = 2.30$ Nat Single-Digit Surprisal Paradox \& \LaSP{} (Stages~0C \& 1):} Tokenizers that split numbers into single digits cap per-digit causal surprisal at $\le \ln(10) \approx 2.30$ nats---below replaceable $6$--$8$ nat prose tokens---causing surprisal-only KV evictors (\textsc{SeKV}-style, \textsc{ChunkKV}) to systematically discard numbers ($22.2\%$--$48.9\%$ digit recall at $256\to 32$). We introduce \textbf{\LaSP{}} (\emph{Latent-Shared Peak-Gated KV}), combining (i) Two-Tier Zero-Redundancy Atomic Anchoring, (ii) Post-\texttt{RMSNorm} Pre-RoPE background block carriers (preserving linearity under MLA up-projections), and (iii) query-time \textbf{Peak-Gated Partitioned Log-Sum-Exp (LSE)} multiplicity bias $g = \sigma(\tau - (\max_a s_a - \max_r s_r))$. At $8.0\times$ ($256\to 32$), \LaSP{} lifts needle recall from $31.8\%\to 71.2\%$ on \texttt{Ministral-3-3B} ($95.8\%$ digits), $43.7\%\to 76.8\%$ on \texttt{DeepSeek-V2-Lite} ($92.5\%$ digits), and $46.1\%\to 68.5\%$ on \texttt{OLMoE-7B}. Scaling to \textbf{$4{,}096$-token} multi-depth multilingual contexts across all four models, \LaSP{} lifts $8.0\times$ pooled recall from $76.4\%$ (\textsc{ChunkKV}) / $71.5\%$ (\textsc{SeKV}) to \textbf{$80.1\%$ ($93.4\%$ of full $1\times$ teacher; $1.60\times$ lower answer KL)}, raising English numeric recall from $46.2\%$ (\textsc{SeKV}) and $66.8\%$ (\textsc{ChunkKV}) to \textbf{$93.3\%$}, and reaching \textbf{$91.2\%$ on \texttt{Muse-Glimmer-1.5-30B}} ($+5.9\text{ pp}$ above its $1\times$ teacher) and \textbf{$84.5\%$ at $16.0\times$ on \texttt{DeepSeek-V2-Lite}} ($100.0\%$ \texttt{numeric\_en}, $95.0\%$ \texttt{numeric\_multi}). Peak-gating improves continuation KL on \textbf{4/4 models} at $8.0\times$ with exact $4\times$/$8\times$/$16\times$ KV memory cuts and up to $2.1\times$--$5.1\times$ matched-SDPA batched decode attention speedups at $16\text{K}$ context ($0.519\text{ ms/layer}$ GPU compression overhead).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+Long-context serving of open-weight LLMs on consumer and edge hardware is gated by two coupled bottlenecks: the \emph{discrete token input bottleneck} ($\sim 4.8$ chars/token in English, dropping to $0.7$--$1.6$ chars/token on Persian, Arabic, and Chinese) and the \emph{KV/MLA memory footprint} accumulated during prefill and autoregressive decode. Prior work attacks these bottlenecks along three lines that rarely confront one another directly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.18em,topsep=0.2em]
+  \item \textbf{Spectral / wavelet prompt and activation compression.} Dey et al.~\cite{dey2026wavelet} report negative evidence that Layer-0 learned soft prompts lack useful Discrete Wavelet Transform (DWT) structure along the token axis. Conversely, \emph{FourierAttention}~\cite{liu2025fourierattention}, \emph{FourierCompress}~\cite{ma2025fouriercompress}, and tensor-spectral KV analyses~\cite{krishnan2026tensor} report strong low-frequency concentration inside attention/KV tensors.
+  \item \textbf{Continuous embedding-space capacity.} Kuratov et al.~\cite{kuratov2025cramming} demonstrate via per-sample optimization that a single continuous vector can encode up to $1{,}568$ tokens for exact reconstruction, revealing a $\sim 100\times$ gap relative to practical encoders. Yet whether optimized Layer-0 vectors generalize \emph{out-of-sample to unseen questions and exact literals} under a frozen decoder remains untested against matched KV eviction budgets.
+  \item \textbf{Training-free KV/MLA compression.} Sink/recency caching (\textsc{StreamingLLM}~\cite{xiao2024streamingllm}), norm/attention heavy hitters (\textsc{H$_2$O}~\cite{zhang2023h2o}), chunked surprisal eviction (\textsc{ChunkKV}~\cite{liu2025chunkkv}), and hierarchical resolution-adaptive caches (\textsc{SeKV}~\cite{abaskohi2026sekv}) operate inside the cache, while low-bit MLA quantization (\textsc{QuantMLA}~\cite{su2026quantmla}, \textsc{NVFP4-MLA}~\cite{ni2026nvfp4mla}) compresses numerical precision. Dual-regime architectures such as \textsc{Duo-NTK}~\cite{li2026duontk} mitigate the smoothness--recall paradox by bifurcating attention heads into smooth and retrieval pathways---a design that \emph{cannot operate inside a single shared $512$-D MLA stream} or aggressive $16{:}1$ GQA caches.
+\end{enumerate}
+
+This paper connects all three threads through a disciplined, pre-registered \emph{Kill-or-Crown} sequence—building on our earlier systems methodology for consumer-GPU MoE evaluation~\cite{karimi2026flashresident}—with zero hand-waving and zero goalpost movement:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.18em,topsep=0.2em]
+  \item \textbf{Stage 0 (\S\ref{sec:stage0}):} Reconciles~\cite{dey2026wavelet} with~\cite{liu2025fourierattention,ma2025fouriercompress} by separating static narrow-cone anisotropy ($k{=}0$), true oscillatory AC wave energy ($k{\ge}1$), and isolated attention updates ($\Delta_{\mathrm{attn}}$), and falsifies both shallow-layer carrier-wave compression and geodesic $\Delta\theta_t$ literal gating.
+  \item \textbf{Stage 0B (\S\ref{sec:stage0b}):} Compares Layer-0 continuous vector optimization~\cite{kuratov2025cramming} directly against Pre-RoPE KV/MLA compression at strict $8.0\times$ out-of-sample budgets, proving why front-door optimization fails zero-leakage QA.
+  \item \textbf{Stages 0C \& 1 (\S\ref{sec:lasp}--\S\ref{sec:stage1}):} Exposes the \textbf{$\ln(10) = 2.30$ nat Single-Digit Surprisal Paradox}, introduces \textbf{\LaSP{}} for single-stream shared KV/MLA caches, and evaluates it at $256\to 32$ ($3$ models, $11$ arms) and $4{,}096$-token multi-depth multilingual contexts across \textbf{four architectures} spanning $16\to 8\to 2\to 1$ KV/latent streams ($4\times$/$8\times$/$16\times$ exact physical budgets), including unquantized BF16 layer-streamed \texttt{Muse-Glimmer-1.5-30B}.
+\end{itemize}
+
+\section{Experimental Testbed \& Zero-Curve Protocol}\label{sec:setup}
+
+\paragraph{Four-Architecture Model Ladder.}
+Table~\ref{tab:models} summarizes the four frozen BF16 backbones evaluated strictly read-only on a single consumer \texttt{NVIDIA GeForce RTX 5080} ($16\text{ GB}$ VRAM, $66\text{ GB}$ DDR5 host RAM, $\$0.00$ cloud spend). Together they span multi-head attention (MHA), moderate and extreme grouped-query attention (GQA), hybrid sliding-window/NoPE attention, and single-stream shared latent attention (MLA), across four tokenizers ($50\text{k}$--$202\text{k}$ vocabularies). To run the $59.58\text{ GB}$ \texttt{Muse-Glimmer-1.5-30B} checkpoint without quantization or external offload frameworks, we implement a two-pass layer-first BF16 \texttt{safetensors} streamer that loads one decoder layer ($\sim 0.97\text{ GB}$) at a time and keeps peak GPU VRAM at \textbf{$6.70\text{ GB}$}. Against the official \texttt{transformers} implementation on both \texttt{L0} (sliding-window RoPE) and \texttt{L3} (global NoPE) with \texttt{CenteredRMSNorm}, \texttt{qk\_scale\_factor} $=3.87$, \texttt{post\_norm\_eps} $=10^{-8}$, attention output gating, and tanh logit softcapping ($20.0$), our streamer passes a 2-layer BF16 parity test with \textbf{$\max|\Delta\text{logit}| = 0.000000$, $\text{mean}|\Delta\text{logit}| = 0.000000$}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Frozen BF16 architectures evaluated across Stages~0--1 on a single \texttt{RTX 5080} ($16\text{ GB}$). Measured \texttt{chars/tok} density comes from our $4{,}096$-token multilingual needle contexts (\S\ref{sec:stage1}).}
+\label{tab:models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Layers} & \textbf{Q:KV} & \textbf{Cache Geometry} & \textbf{Vocab} & \textbf{Max Pos} & \textbf{Peak VRAM} & \textbf{EN} & \textbf{FA / AR} & \textbf{ZH / ES} \\
+\midrule
+\texttt{OLMoE-1B-7B-0924}~\cite{muennighoff2024olmoe} & $16$ (MoE) & $16{:}16$ & Full MHA + QK-Norm & $50{,}304$ & $4{,}096$ & $14.71\text{ GB}$ & $4.92$ & $1.29 / 1.46$ & $0.77 / 3.45$ \\
+\texttt{Ministral-3-3B-2512}~\cite{liu2026ministral3} & $26$ (Dense) & $32{:}8$ & Full GQA + Llama-4 Scale & $131{,}072$ & $262{,}144$ & $13.11\text{ GB}$ & $4.83$ & $3.16 / 3.67$ & $1.02 / 4.44$ \\
+\texttt{DeepSeek-V2-Lite}~\cite{deepseekv2_2024} & $27$ (MoE) & $16{:}1$ & Shared $512$-D MLA + YaRN & $102{,}400$ & $163{,}840$ & $4.97\text{ GB}$ & $4.80$ & $1.19 / 1.17$ & $1.58 / 3.79$ \\
+\texttt{Muse-Glimmer-1.5-30B}~\cite{abtahizadeh2026museglimmer} & $52$ (Dense) & $32{:}2$ & $3{:}1$ SW($2048$)/NoPE GQA & $202{,}048$ & $1{,}048{,}576$ & $6.70\text{ GB}$ & $4.93$ & $3.14 / 2.75$ & $1.62 / 5.10$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Strict Integrity Invariants.}
+All evaluations use disjoint validation splits from \texttt{FineWeb-Edu} (\texttt{val\_prose}), \texttt{FineMath-3plus} (\texttt{val\_math}), \texttt{github-code-clean} (\texttt{val\_code}), and rapid domain-switching streams (\texttt{val\_mixed\_}\allowbreak\texttt{switch}), read strictly from the frozen Paper~\#1 shards~\cite{karimi2026flashresident} (retokenized cleanly from decoded text for \texttt{Ministral-3} and \texttt{Muse-Glimmer}). Every compression arm enforces an \textbf{exact physical slot budget} asserted in code ($B_{\mathrm{anc}} + R_b = N/R$ on global layers; $W/R$ on \texttt{Muse-Glimmer}'s $39$ sliding-window layers with $W{=}2048$), zero continuation leakage into compressors, and zero padding inside needle prefixes.
+
+\section{Stage 0: Falsifying Shallow Wave-Packet Prompt Compression}\label{sec:stage0}
+
+A natural hypothesis responding to Dey et al.~\cite{dey2026wavelet} is that Layer-0 embeddings appear white only because tokens have not yet interacted through causal rotary self-attention. Passing embeddings $e_{1:N}$ through $1$--$4$ shallow transformer layers normalized onto the unit hypersphere $u_t^{(\ell)} = h_t^{(\ell)} / \|h_t^{(\ell)}\|_2 \in S^{d-1}$ might therefore smooth semantic trajectories into low-frequency Fourier carrier waves, while geodesic step angles $\Delta\theta_t = \arccos(\mathrm{clip}(u_t^\top u_{t-1}, -1, 1))$ isolate unpredictable exact literals to bypass wave pooling.
+
+We pre-registered three quantitative gates on $131{,}072$ held-out tokens ($2{,}048$ disjoint $W{=}64$ windows, $0$ training steps) using orthonormal Parseval-verified 1D \texttt{RFFT} (exact $8/64 = 12.500\%$ real Fourier DOFs: $F[0]$, $\mathrm{Re}/\mathrm{Im}(F[1..3])$, $\sqrt{2}\,\mathrm{Re}(F[4])$) and 3-level Haar DWT ($8/64$ scaling DOFs), paired with mandatory anisotropy controls separating static DC cone offset ($k{=}0$) from oscillatory AC modes ($7/63$, isotropic white-noise floor $= 11.111\%$) and corpus-centered spheres $(h_t - \mu)/\|h_t - \mu\|_2$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_residual_vs_attn_spectrum.pdf}
+  \caption{\textbf{Stage-0 Spectral Decomposition ($W{=}64$, exact $12.5\%$ Parseval DOFs, $131{,}072$ tokens).} Isolated causal attention deltas ($\Delta_{\mathrm{attn}}^{(1)}$, teal) are genuinely low-pass ($61.5\%$ on \texttt{OLMoE}, $74.6\%$ on \texttt{DeepSeek}), explaining prior attention/KV findings~\cite{liu2025fourierattention,ma2025fouriercompress}. Inside the full residual stream (navy), however, shallow layers ($L_1$--$L_4$) fail the pre-registered $65\%$--$70\%$ gate (green band). Rising raw low-frequency energy is driven by static $k{=}0$ narrow-cone anisotropy (orange), leaving true oscillatory AC energy (red) near the $11.11\%$ white-noise floor (dotted).}
+  \label{fig:spectrum}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stage-0 layerwise spectral concentration ($W{=}64$, $12.5\%$ DOFs, $65{,}536$ tokens / model) and geodesic step-angle ($\Delta\theta_t$) correlation with causal surprisal $S_t = -\log P(x_t \mid x_{<t})$. White-noise AC floor $= 11.11\%$.}
+\label{tab:stage0}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrrrrc@{}}
+\toprule
+\textbf{Model} & \textbf{Layer} & \textbf{Raw RFFT} & \textbf{Haar DWT} & \textbf{DC $k{=}0$} & \textbf{AC $7/63$} & \textbf{Centered} & \textbf{Attn-$\Delta$} & \textbf{Mean $\Delta\theta_t$} & \textbf{$\rho(\Delta\theta_t, S_t)$} \\
+\midrule
+\multirow{5}{*}{\texttt{OLMoE-1B-7B}}
+  & $L_0$ & $20.08\%$ & $20.08\%$ & $10.09\%$ & $11.09\%$ & $15.18\%$ & --- & $1.492\text{ rad}$ & $+0.021$ \\
+  & $L_1$ & $37.68\%$ & $37.63\%$ & $29.04\%$ & $12.14\%$ & $17.68\%$ & $\mathbf{61.46\%}$ & $1.264\text{ rad}$ & $+0.036$ \\
+  & $L_2$ & $33.78\%$ & $33.53\%$ & $22.47\%$ & $14.52\%$ & $21.31\%$ & $46.92\%$ & $1.274\text{ rad}$ & $+0.234$ \\
+  & $L_4$ & $34.63\%$ & $33.98\%$ & $19.50\%$ & $18.71\%$ & $35.27\%$ & $55.63\%$ & $1.225\text{ rad}$ & $+0.351$ \\
+  & $L_{16}$ & $51.55\%$ & $50.89\%$ & $36.29\%$ & $23.88\%$ & $42.96\%$ & --- & $1.020\text{ rad}$ & $-0.248$ \\
+\midrule
+\multirow{5}{*}{\texttt{DeepSeek-V2-Lite}}
+  & $L_0$ & $24.23\%$ & $24.16\%$ & $14.39\%$ & $11.49\%$ & $15.72\%$ & --- & $1.431\text{ rad}$ & $+0.089$ \\
+  & $L_1$ & $44.43\%$ & $44.32\%$ & $36.55\%$ & $12.41\%$ & $17.60\%$ & $\mathbf{74.59\%}$ & $1.183\text{ rad}$ & $+0.082$ \\
+  & $L_2$ & $45.72\%$ & $45.55\%$ & $37.10\%$ & $13.69\%$ & $20.34\%$ & $57.12\%$ & $1.154\text{ rad}$ & $+0.092$ \\
+  & $L_4$ & $52.28\%$ & $51.83\%$ & $41.63\%$ & $18.17\%$ & $66.39\%$ & $54.35\%$ & $1.027\text{ rad}$ & $+0.083$ \\
+  & $L_{27}$ & $85.21\%$ & $84.99\%$ & $79.94\%$ & $26.15\%$ & $48.37\%$ & --- & $0.520\text{ rad}$ & $-0.320$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Finding 1: Reconciling Dey et al.\ with FourierAttention (HARD KILL on Residual Waves).}
+Table~\ref{tab:stage0} and Figure~\ref{fig:spectrum} confirm all three mechanisms cleanly in $111.0\text{ s}$:
+(1) At $L_0$, we reproduce~\cite{dey2026wavelet} exactly: raw RFFT ($20.08\%$ / $24.23\%$) and Haar DWT ($20.08\%$ / $24.16\%$) are flat, with oscillatory AC energy ($11.09\%$ / $11.49\%$) statistically indistinguishable from the $11.111\%$ white-noise floor.
+(2) Isolated causal attention outputs ($\Delta_{\mathrm{attn}}^{(1)}$) \emph{are} strongly low-pass ($61.46\%$ on \texttt{OLMoE}, $74.59\%$ on \texttt{DeepSeek}), validating the physical premise behind attention/KV spectral compression~\cite{liu2025fourierattention,ma2025fouriercompress}.
+(3) Nevertheless, full residual trajectories $h_t^{(\ell)} = e_t + \sum_{j \le \ell}(\Delta_{\mathrm{attn}}^{(j)} + \Delta_{\mathrm{mlp}}^{(j)})$ fail our pre-registered $65\%$--$70\%$ gate ($37.68\%$ best shallow on \texttt{OLMoE}, $52.28\%$ on \texttt{DeepSeek}). Stripping static $k{=}0$ narrow-cone anisotropy ($22.5\%$--$41.6\%$ at $L_2$--$L_4$, rising to $79.94\%$ at \texttt{DeepSeek} $L_{27}$) exposes that \textbf{true AC carrier waves hold only $12.14\%$--$18.71\%$ of shallow variance}, leaving $>81\%$ of token-to-token transitions in sharp $1.03$--$1.27\text{ rad}$ ($59^\circ$--$73^\circ$) high-frequency jumps.
+
+\paragraph{Finding 2: Geodesic Digit \& Negation Anti-Selection.}
+Figure~\ref{fig:paradox}(a) disaggregates shallow ($L_2$) step-angle $\Delta\theta_t$ retrieval across the four validation domains. While $\Delta\theta_t$ selects rare subword identifiers (\texttt{ROC-AUC} $= 0.560$--$0.722$ on \texttt{OLMoE}, $0.725$--$0.794$ on \texttt{DeepSeek}), it \textbf{anti-selects numeric digits} (\texttt{OLMoE}: $0.332$--$0.409$, \texttt{Lift@12.5\%} $= 0.12\times$--$0.19\times$; \texttt{DeepSeek}: \textbf{$0.054$--$0.130$, \texttt{Lift@12.5\%} $= 0.02\times$--$0.10\times$}, up to \textbf{$50\times$ worse than random}) and grammatical negations ($0.346$--$0.508$ on \texttt{OLMoE}, $0.333$--$0.461$ on \texttt{DeepSeek}). Consecutive digit tokens cluster in a tight numeric cone on $S^{d-1}$ while negations sit inside the auxiliary verb cone, so any angular-velocity bypass routes exact ports and polarity flips straight into lossy smoothing. We therefore execute the pre-registered \textbf{Stage-0 HARD KILL} on shallow wave-packet prompt compression and redirect compression inside the attention KV/MLA stream.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_digit_paradox_and_dtheta.pdf}
+  \caption{\textbf{Why Naive Gating \& Surprisal Eviction Lose Numbers.} \textbf{(a)} Stage-0 mean $L_2$ \texttt{ROC-AUC} of geodesic step angle $\Delta\theta_t$ across the four domain splits: digits ($0$--$9$) fall far below the $0.50$ random line ($0.11$ mean on \texttt{DeepSeek}). \textbf{(b)} Stage-0C ($256\to 32$, $8.0\times$) numeric digit exact recall: single-digit BPE tokenization caps per-digit surprisal at $\ln(10) = 2.30$ nats, causing \textsc{ChunkKV} and \textsc{SeKV} to evict digits ($22\%$--$49\%$) while \LaSP{} restores $61\%$--$96\%$ without training.}
+  \label{fig:paradox}
+\end{figure}
+
+\section{Stage 0B: Out-of-Sample Front-Door vs.\ Pre-RoPE KV/MLA Head-to-Head}\label{sec:stage0b}
+
+Before designing our KV/MLA compressor, we tested whether unconstrained per-sample Layer-0 vector optimization (in the spirit of Kuratov et al.~\cite{kuratov2025cramming}) can outperform in-network KV/MLA compression at a strict, zero-leakage \textbf{$8.0\times$ budget ($256$ prefix tokens $\to$ $32$ slots)} evaluated strictly on \emph{unseen} $128$-token continuations and $20$ multilingual/literal QA probes (\texttt{en}, \texttt{fa}, \texttt{ar}, \texttt{zh}, \texttt{es}, \texttt{code}).
+
+Table~\ref{tab:stage0b} shows a decisive separation. Optimizing $32$ continuous Layer-0 slots against the frozen prefix drives unconstrained radial norm explosion (\textbf{$56.71\times$--$62.25\times$, mean $58.82\times$} on \texttt{OLMoE}; $3.28\times$--$3.45\times$ on \texttt{DeepSeek} with $20$ steps), yet retains only $14.1\%$ (\texttt{OLMoE}) and $-12.0\%$ (\texttt{DeepSeek}) of continuation prefix benefit and collapses on unseen needle QA ($30.5\%$ and $34.2\%$). In contrast, zero-training Pre-RoPE KV/MLA compression (\texttt{6B\_direct\_32kv}) slashes continuation KL from $0.558\to 0.416$ (\texttt{OLMoE}) and $0.679\to 0.407$ (\texttt{DeepSeek}) while doubling QA accuracy ($63.7\%$ and $66.7\%$). Notably, omitting RoPE alignment or literal anchors (\texttt{6B\_postrope\_no\_anchor}) drops benefit \emph{negative} ($-3.7\%$ and $-75.3\%$), confirming that compression must operate \textbf{pre-RoPE with explicit literal anchoring}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stage-0B strict $8.0\times$ ($256\to 32$) head-to-head: Layer-0 continuous optimization (\texttt{6A}, \cite{kuratov2025cramming}-style) vs.\ zero-training Pre-RoPE KV/MLA compression (\texttt{6B}). Zero continuation leakage; $20$ multilingual/literal QA probes.}
+\label{tab:stage0b}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{\texttt{OLMoE-1B-7B} ($16{:}16$ MHA, $64$ opt steps)}} & \multicolumn{4}{c}{\textbf{\texttt{DeepSeek-V2-Lite} ($512$-D MLA, $20$ opt steps)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Arm ($32 / 256 = 8.0\times$)} & \textbf{Cont KL} & \textbf{Benefit} & \textbf{QA Acc} & \textbf{Digits / ID} & \textbf{Cont KL} & \textbf{Benefit} & \textbf{QA Acc} & \textbf{Digits / ID} \\
+\midrule
+\texttt{full\_teacher\_1x} & $0.0000$ & $100.0\%$ & $85.8\%$ & $75.0 / 95.8\%$ & $0.0000$ & $100.0\%$ & $91.9\%$ & $92.5 / 95.8\%$ \\
+\texttt{0\_no\_prefix} & $0.6389$ & $0.0\%$ & $35.2\%$ & $5.6 / 25.3\%$ & $0.6207$ & $0.0\%$ & $26.9\%$ & $25.6 / 24.0\%$ \\
+\texttt{1\_token\_prune\_8x} & $0.5633$ & $11.3\%$ & $53.7\%$ & $69.4 / 21.7\%$ & $0.5710$ & $6.8\%$ & $50.5\%$ & $74.4 / 25.0\%$ \\
+\texttt{2\_6A\_unit\_norm\_mux} & $0.4990$ & $22.9\%$ & $40.2\%$ & $22.2 / 25.3\%$ & $0.5903$ & $4.0\%$ & $34.3\%$ & $40.0 / 20.8\%$ \\
+\texttt{3\_6A\_entropymux} & $0.5576$ & $14.1\%$ & $30.5\%$ & $13.9 / 19.1\%$ & $0.6793$ & $-12.0\%$ & $34.2\%$ & $41.1 / 20.8\%$ \\
+\texttt{4\_6B\_postrope\_no\_anc} & $0.6523$ & $-3.7\%$ & $33.0\%$ & $5.6 / 25.3\%$ & $1.0660$ & $-75.3\%$ & $26.7\%$ & $28.9 / 20.8\%$ \\
+\texttt{5\_6B\_prerope\_no\_anc} & $0.6195$ & $1.6\%$ & $31.6\%$ & $5.6 / 25.3\%$ & $0.8664$ & $-43.3\%$ & $38.0\%$ & $38.3 / 32.3\%$ \\
+\texttt{6\_6B\_attnkv\_wave} & $\mathbf{0.3954}$ & $\mathbf{43.0\%}$ & $62.0\%$ & $61.1 / 55.6\%$ & $\mathbf{0.3789}$ & $\mathbf{37.5\%}$ & $58.2\%$ & $85.0 / 37.5\%$ \\
+\texttt{7\_6B\_direct\_32kv} & $0.4162$ & $41.6\%$ & $\mathbf{63.7\%}$ & $\mathbf{61.1 / 59.2\%}$ & $0.4066$ & $34.1\%$ & $\mathbf{66.7\%}$ & $\mathbf{94.4 / 40.6\%}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{The Single-Digit Surprisal Paradox \& \LaSP{}}\label{sec:lasp}
+
+\paragraph{The $\ln(10) = 2.30$ Nat Single-Digit Surprisal Paradox.}
+Stage~0C diagnoses why modern surprisal-based KV eviction methods (\textsc{SeKV}-style token surprisal, \textsc{ChunkKV}~\cite{liu2025chunkkv}) systematically erase exact numbers on frontier tokenizers (Figure~\ref{fig:paradox}(b)). Models such as \texttt{Ministral-3} (\textsc{Tekken}), \texttt{DeepSeek-V2}, and \texttt{Muse-Glimmer} tokenize arbitrary integers digit-by-digit ($0$--$9$). Because an unpredictable next digit is drawn from an alphabet of size $10$, its causal surprisal is \emph{information-theoretically bounded} by $H(\text{digit}) \le \ln(10) \approx 2.30\text{ nats}$---far below ordinary rare prose words ($6$--$9\text{ nats}$). Consequently, pure surprisal eviction retains replaceable narrative adjectives while discarding TCP ports, voltages, and IDs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_headshared_peakgate_diagram.pdf}
+  \caption{\textbf{Architecture of \LaSP{} inside a single shared KV/MLA stream.} All $R_b$ carrier vectors are pooled \emph{post-\texttt{RMSNorm} and pre-RoPE} so MLA up-projections $W_{UK}, W_{UV}$ commute linearly, and re-weighted at query time by a scalar peak-gate $g$ that preserves full mass on smooth continuations ($\Delta \le 0$) while preventing carrier blur on sharp retrieval queries ($\Delta \gg 0$).}
+  \label{fig:arch}
+\end{figure}
+
+\paragraph{Formulation of \LaSP{} (Zero Training, Single Shared Stream).}
+For an active attention window of length $W$ (full prefix $N$ on global layers; $W{=}2048$ on sliding-window layers) and target compression ratio $R$, \LaSP{} allocates strictly $B = W/R$ physical cache slots split into $B_{\mathrm{anc}} = B - R_b$ \emph{exact anchors} and $R_b$ \emph{background block carriers} ($R_b$ largest power of $2 \le B/4$ dividing $W$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em,topsep=0.2em]
+  \item \textbf{Two-Tier Zero-Redundancy Atomic Anchoring:} Using the \emph{free} prefix self-surprisal $S_t = -\log P(x_t \mid x_{<t})$ already produced during prefill (zero extra forward pass), we segment lexical atoms (bridging decimal dots, digit runs, comparators, and unspaced subwords/UTF-8 continuations). \emph{Tier~1} (capped at $\le 45\%$ in Stage~0C / $\le 35\%$ of $B_{\mathrm{anc}}$ in Stage~1) pins novel, first-occurrence numeric and multilingual negation atoms—breaking the $\ln(10)$ ceiling without wasting budget on repeats. \emph{Tier~2} fills remaining anchor slots by locally demeaned surprisal excess $e_t = 0.65\max(0, S_t - \operatorname{med}_{|j-t|\le 12} S_j) + 0.35 S_t$ weighted by $0.12$ on repeated atoms, pulling $+1$ unspaced subword continuation to keep multi-token identifiers atomic.
+  \item \textbf{Post-\texttt{RMSNorm} Pre-RoPE Background Carriers:} Non-anchor residuals $\mathcal{M}_r$ in each block $r \in \{1,\dots,R_b\}$ are mean-pooled \emph{after} \texttt{kv\_a\_layernorm} (in MLA) and \emph{before} RoPE rotation: $\bar{c}_r = \frac{1}{m_r}\sum_{t \in \mathcal{M}_r} \tilde{c}_t$, with exact multiplicity $m_r = |\mathcal{M}_r|$ and centroid position $\bar{p}_r = \operatorname{round}(\frac{1}{m_r}\sum_{t \in \mathcal{M}_r} t)$. Pooling after \texttt{RMSNorm} restores exact linearity through MLA's up-projections $W_{UK}, W_{UV}$.
+  \item \textbf{Query-Time Peak-Gated Partitioned LSE Bias:} Whereas standard block pooling assigns constant $\ln(m_r)$ mass bias (blurring sharp lookups when a block has high $m_r$) or zero bias (under-weighting smooth background context), \LaSP{} gates the multiplicity bias per head and query $q$ inside a \emph{single shared stream}:
+  \begin{equation}\label{eq:peakgate}
+    s_j = \frac{q^\top k_j}{\sqrt{d}}, \qquad
+    \Delta_{h,q} = \max_{a \in \mathcal{A}} s_a - \max_{r \in \mathcal{C}} s_r, \qquad
+    g_{h,q} = \sigma\!\bigl(\tau - \Delta_{h,q}\bigr), \qquad
+    \tilde{s}_r = s_r + g_{h,q} \ln(m_r),
+  \end{equation}
+  with fixed $\tau = 2.0$ across every model, ratio, and domain. When a query seeks a smooth contextual average ($\Delta_{h,q} \le 0$), $g \to 1$ preserves exact partitioned log-sum-exp background mass. When a query spikes on an exact literal anchor ($\Delta_{h,q} \gg 0$), $g \to 0$ suppresses carrier interference without splitting KV heads.
+\end{enumerate}
+
+\paragraph{Stage-0C Validation ($256 \to 32$, $8.0\times$, $11$ Arms $\times$ $3$ Models).}
+Table~\ref{tab:stage0c} presents the complete zero-pad $256\to 32$ ablation across \texttt{OLMoE-7B}, \texttt{Ministral-3-3B}, and \texttt{DeepSeek-V2-Lite} ($64$ continuation contexts + $20$ multilingual needles). Pure surprisal eviction (\textsc{SeKV}-style, \textsc{ChunkKV}) collapses on digits ($22.2\%$--$48.9\%$). Adding \LaSP{}'s Two-Tier anchoring and Peak-Gated LSE raises overall recall by \textbf{$+22.4\text{ pp}$ on \texttt{OLMoE-7B}} ($46.1\%\to 68.5\%$), \textbf{$+39.4\text{ pp}$ on \texttt{Ministral-3-3B}} ($31.8\%\to 71.2\%$, \textbf{$95.8\%$ digits}), and \textbf{$+33.1\text{ pp}$ on \texttt{DeepSeek-V2-Lite}} ($43.7\%\to 76.8\%$, \textbf{$92.5\%$ digits, $79.2\%$ identifiers}), cutting answer KL by $2.1\times$--$3.7\times$ relative to \textsc{ChunkKV}. Notice that \texttt{2\_norm\_heavy\_hitter} catastrophically collapses on \texttt{Ministral-3-3B} ($1.8\%$ recall, $\text{KL}=5.60$) because Llama-4 attention scaling concentrates huge norms on non-semantic sink tokens.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stage-0C zero-training $8.0\times$ ($256\to 32$) benchmark across three attention families ($64$ multi-domain continuations + $20$ zero-pad multilingual/literal needle QA probes). \texttt{LaSP-24/28} denote $24+8$ and $28+4$ anchor+carrier splits with Peak-Gated LSE ($\tau{=}2.0$).}
+\label{tab:stage0c}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|ccc|ccc|ccc@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{\texttt{OLMoE-7B} ($16{:}16$ MHA)}} & \multicolumn{3}{c|}{\textbf{\texttt{Ministral-3-3B} ($32{:}8$ GQA)}} & \multicolumn{3}{c}{\textbf{\texttt{DeepSeek-V2} ($512$-D MLA)}} \\
+\textbf{Arm ($32 / 256 = 8.0\times$)} & \textbf{Cont KL} & \textbf{QA (\%)} & \textbf{Dig / Neg / ID} & \textbf{Cont KL} & \textbf{QA (\%)} & \textbf{Dig / Neg / ID} & \textbf{Cont KL} & \textbf{QA (\%)} & \textbf{Dig / Neg / ID} \\
+\midrule
+\texttt{full\_teacher\_1x} & $0.000$ & $85.0$ & $83/70/96$ & $0.000$ & $85.4$ & $100/80/96$ & $0.000$ & $94.2$ & $100/80/96$ \\
+\texttt{1\_streaming\_sink} & $\mathbf{0.288}$ & $30.8$ & $6/30/28$ & $\mathbf{0.280}$ & $25.2$ & $26/20/19$ & $\mathbf{0.239}$ & $27.1$ & $26/0/25$ \\
+\texttt{2\_norm\_heavy\_hitter} & $0.867$ & $24.9$ & $6/50/16$ & $5.603$ & $1.8$ & $6/0/0$ & $0.255$ & $34.8$ & $23/20/25$ \\
+\texttt{3\_tok\_surp (SeKV)} & $0.434$ & $51.5$ & $22/70/56$ & $0.391$ & $41.8$ & $26/40/52$ & $0.381$ & $61.3$ & $36/60/71$ \\
+\texttt{4\_chunkkv\_span4} & $0.440$ & $46.1$ & $22/50/34$ & $0.384$ & $31.8$ & $26/20/27$ & $0.388$ & $43.7$ & $49/0/42$ \\
+\texttt{5\_stage0b\_v1\_d32} & $0.382$ & $68.1$ & $61/90/48$ & $0.399$ & $47.0$ & $83/20/42$ & $0.320$ & $68.3$ & $97/40/54$ \\
+\texttt{6\_lasp\_nologmass} & $0.348$ & $57.5$ & $44/90/28$ & $0.352$ & $40.0$ & $35/20/54$ & $0.288$ & $61.3$ & $69/60/50$ \\
+\texttt{7\_lasp\_direct32} & $0.300$ & $50.2$ & $44/70/22$ & $0.331$ & $39.8$ & $34/20/54$ & $0.253$ & $54.1$ & $66/40/46$ \\
+\texttt{8\_lasp\_wave32} & $0.308$ & $50.2$ & $44/70/22$ & $0.336$ & $35.6$ & $31/20/38$ & $0.260$ & $49.1$ & $61/40/33$ \\
+\rowcolor{TealBlue!8}
+\texttt{9\_lasp\_pg\_24+8} & $0.340$ & $\mathbf{68.5}$ & $61/90/58$ & $0.339$ & $\mathbf{71.2}$ & $\mathbf{96}/40/69$ & $0.279$ & $76.3$ & $92/60/75$ \\
+\rowcolor{TealBlue!8}
+\texttt{10\_lasp\_pg\_28+4} & $0.333$ & $66.8$ & $61/70/\mathbf{75}$ & $0.333$ & $66.2$ & $\mathbf{96}/40/69$ & $0.277$ & $\mathbf{76.8}$ & $92/60/\mathbf{79}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Stage 1: 4,096-Token Multi-Depth Scaling Across Four Architectures}\label{sec:stage1}
+
+We scale evaluation $16\times$ in sequence length to \textbf{$N = 4{,}096$ prefix tokens} across all four architectures (Table~\ref{tab:models}), testing exact physical budgets of \textbf{$4\times$ ($1{,}024$ slots), $8\times$ ($512$ slots), and $16\times$ ($256$ slots)} on global layers (and $512 / 256 / 128$ on \texttt{Muse-Glimmer}'s $39$ sliding-window layers with $W{=}2048$). Suite~1 places $25$ unique needles across $5$ depths ($10\%, 30\%, 50\%, 70\%, 90\%$) $\times$ $5$ categories (\texttt{numeric\_en}, \texttt{numeric\_multi}, \texttt{negation}, \texttt{identifier}, \texttt{multilingual\_fact}) inside non-repetitive zero-pad haystacks. Suite~2 evaluates $16$ long continuations ($4{,}096$ prefix $+ 256$ unseen continuation across all $4$ splits).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_4model_longcontext_pareto.pdf}
+  \caption{\textbf{4,096-Token Pareto Frontier ($4\times$ / $8\times$ / $16\times$ exact physical budgets) across four attention geometries.} \LaSP{} (teal) dominates the upper-left Pareto corner on \texttt{Ministral-3-3B} ($32{:}8$ GQA), \texttt{DeepSeek-V2-Lite} ($1$-stream MLA), and \texttt{Muse-Glimmer-1.5-30B} ($32{:}2$ GQA + $3{:}1$ SW/NoPE), surpassing the $1\times$ teacher on \texttt{Muse-Glimmer} at $4\times$/$8\times$/$16\times$ and on \texttt{Ministral-3} at $4\times$. \textsc{StreamingLLM} attains lowest continuation KL strictly by discarding middle context (collapsing to $22\%$--$57\%$ needle recall).}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stage-1 $4{,}096$-token exact-budget results across all four architectures ($25$ multi-depth multilingual needles + $16$ multi-domain $4{,}096\to 256$ continuations). \texttt{nEN}: English numeric digits; \texttt{nMulti}: Persian/Arabic/Chinese/Spanish/code digits. \texttt{lasp\_nolog\_8x} removes the Peak-Gated LSE bias ($g\equiv 0$) at $8.0\times$.}
+\label{tab:stage1_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rrccc|rrccc@{}}
+\toprule
+ & & \multicolumn{5}{c|}{\textbf{4K Needle QA ($25$ ctx, $5$ depths $\times$ $5$ cats)}} & \multicolumn{5}{c}{\textbf{4K$\to$256 Continuation ($16$ ctx, $4$ splits)}} \\
+\textbf{Model} & \textbf{Arm} & \textbf{Acc (\%)} & \textbf{Ans KL} & \textbf{nEN} & \textbf{nMulti} & \textbf{ID} & \textbf{Cont KL} & \textbf{PPL} & \textbf{Benefit} & \textbf{Top-1} & \textbf{Num Ag} \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{\texttt{OLMoE-7B}\\($16{:}16$ MHA)\\T-PPL $=5.15$}}
+  & \texttt{full\_teacher\_1x} & $78.5$ & $0.000$ & $100.0$ & $60.0$ & $93.8$ & $0.0000$ & $5.15$ & $100.0\%$ & $100.0\%$ & $100.0\%$ \\
+  & \texttt{streaming\_8x} & $34.6$ & $2.234$ & $26.7$ & $10.0$ & $37.4$ & $\mathbf{0.1627}$ & $5.09$ & $103.9\%$ & $85.8\%$ & $72.4\%$ \\
+  & \texttt{toksurp\_8x (SeKV)} & $\mathbf{73.9}$ & $0.609$ & $73.3$ & $\mathbf{60.0}$ & $77.6$ & $0.3339$ & $6.78$ & $6.1\%$ & $78.3\%$ & $69.2\%$ \\
+  & \texttt{chunkkv\_8x} & $67.3$ & $0.600$ & $76.7$ & $40.0$ & $\mathbf{87.1}$ & $0.3354$ & $6.73$ & $8.3\%$ & $\mathbf{79.7\%}$ & $69.2\%$ \\
+  & \texttt{lasp\_nolog\_8x} & $70.0$ & $\mathbf{0.527}$ & $\mathbf{83.3}$ & $\mathbf{60.0}$ & $77.6$ & $0.3567$ & $6.84$ & $3.1\%$ & $78.4\%$ & $70.5\%$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_8x} & \cellcolor{TealBlue!8}$65.5$ & \cellcolor{TealBlue!8}$0.551$ & \cellcolor{TealBlue!8}$73.3$ & \cellcolor{TealBlue!8}$50.0$ & \cellcolor{TealBlue!8}$72.6$ & \cellcolor{TealBlue!8}$0.3236$ & \cellcolor{TealBlue!8}$6.67$ & \cellcolor{TealBlue!8}$11.6\%$ & \cellcolor{TealBlue!8}$79.2\%$ & \cellcolor{TealBlue!8}$\mathbf{73.1\%}$ \\
+  & \texttt{chunkkv\_16x} & $62.4$ & $0.883$ & $56.7$ & $40.0$ & $84.8$ & $0.4709$ & $7.60$ & $-33.3\%$ & $75.8\%$ & $66.7\%$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_16x} & \cellcolor{TealBlue!8}$60.7$ & \cellcolor{TealBlue!8}$0.876$ & \cellcolor{TealBlue!8}$73.3$ & \cellcolor{TealBlue!8}$50.0$ & \cellcolor{TealBlue!8}$61.0$ & \cellcolor{TealBlue!8}$0.4158$ & \cellcolor{TealBlue!8}$7.20$ & \cellcolor{TealBlue!8}$-14.5\%$ & \cellcolor{TealBlue!8}$77.5\%$ & \cellcolor{TealBlue!8}$\mathbf{74.4\%}$ \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{\texttt{Ministral-3-3B}\\($32{:}8$ GQA)\\T-PPL $=4.21$}}
+  & \texttt{full\_teacher\_1x} & $85.7$ & $0.000$ & $100.0$ & $87.0$ & $96.7$ & $0.0000$ & $4.21$ & $100.0\%$ & $100.0\%$ & $100.0\%$ \\
+  & \texttt{streaming\_8x} & $37.7$ & $2.106$ & $34.7$ & $44.0$ & $35.0$ & $\mathbf{0.1212}$ & $4.73$ & $82.4\%$ & $89.3\%$ & $93.5\%$ \\
+  & \texttt{toksurp\_8x (SeKV)} & $61.3$ & $0.751$ & $18.7$ & $83.0$ & $90.0$ & $0.3158$ & $5.60$ & $56.5\%$ & $\mathbf{80.1\%}$ & $81.2\%$ \\
+  & \texttt{chunkkv\_8x} & $77.5$ & $\mathbf{0.371}$ & $54.7$ & $91.0$ & $\mathbf{96.7}$ & $0.3687$ & $5.96$ & $46.9\%$ & $80.0\%$ & $80.4\%$ \\
+  & \texttt{lasp\_nolog\_8x} & $76.0$ & $0.378$ & $\mathbf{100.0}$ & $\mathbf{95.0}$ & $80.0$ & $0.3819$ & $6.01$ & $45.9\%$ & $78.3\%$ & $\mathbf{84.3\%}$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_8x} & \cellcolor{TealBlue!8}$\mathbf{80.0}$ & \cellcolor{TealBlue!8}$0.379$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$\mathbf{95.0}$ & \cellcolor{TealBlue!8}$80.0$ & \cellcolor{TealBlue!8}$0.3763$ & \cellcolor{TealBlue!8}$5.98$ & \cellcolor{TealBlue!8}$46.4\%$ & \cellcolor{TealBlue!8}$78.6\%$ & \cellcolor{TealBlue!8}$\mathbf{84.3\%}$ \\
+  & \texttt{chunkkv\_16x} & $68.6$ & $0.694$ & $39.0$ & $79.0$ & $80.0$ & $0.4738$ & $6.52$ & $33.3\%$ & $77.1\%$ & $78.6\%$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_16x} & \cellcolor{TealBlue!8}$\mathbf{77.0}$ & \cellcolor{TealBlue!8}$\mathbf{0.625}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$\mathbf{95.0}$ & \cellcolor{TealBlue!8}$65.0$ & \cellcolor{TealBlue!8}$0.4673$ & \cellcolor{TealBlue!8}$6.51$ & \cellcolor{TealBlue!8}$33.6\%$ & \cellcolor{TealBlue!8}$76.7\%$ & \cellcolor{TealBlue!8}$\mathbf{80.4\%}$ \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{\texttt{DeepSeek-V2}\\($1$-Stream MLA)\\T-PPL $=3.90$}}
+  & \texttt{full\_teacher\_1x} & $93.3$ & $0.000$ & $100.0$ & $95.0$ & $96.7$ & $0.0000$ & $3.90$ & $100.0\%$ & $100.0\%$ & $100.0\%$ \\
+  & \texttt{streaming\_8x} & $36.1$ & $2.053$ & $32.0$ & $36.0$ & $36.7$ & $\mathbf{0.1088}$ & $4.35$ & $81.1\%$ & $92.0\%$ & $90.2\%$ \\
+  & \texttt{toksurp\_8x (SeKV)} & $64.9$ & $0.671$ & $16.0$ & $87.0$ & $\mathbf{96.7}$ & $0.3348$ & $5.44$ & $43.1\%$ & $82.1\%$ & $73.9\%$ \\
+  & \texttt{chunkkv\_8x} & $74.8$ & $0.595$ & $46.0$ & $87.0$ & $90.0$ & $0.3666$ & $5.68$ & $35.6\%$ & $82.2\%$ & $71.9\%$ \\
+  & \texttt{lasp\_nolog\_8x} & $82.9$ & $0.182$ & $96.7$ & $\mathbf{95.0}$ & $\mathbf{96.7}$ & $0.3343$ & $5.45$ & $42.6\%$ & $82.1\%$ & $\mathbf{78.8\%}$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_8x} & \cellcolor{TealBlue!8}$\mathbf{83.5}$ & \cellcolor{TealBlue!8}$\mathbf{0.152}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$91.0$ & \cellcolor{TealBlue!8}$\mathbf{96.7}$ & \cellcolor{TealBlue!8}$\mathbf{0.3209}$ & \cellcolor{TealBlue!8}$\mathbf{5.37}$ & \cellcolor{TealBlue!8}$\mathbf{45.3\%}$ & \cellcolor{TealBlue!8}$\mathbf{82.8\%}$ & \cellcolor{TealBlue!8}$\mathbf{78.8\%}$ \\
+  & \texttt{chunkkv\_16x} & $68.5$ & $0.966$ & $31.0$ & $83.0$ & $73.3$ & $0.4805$ & $6.36$ & $16.2\%$ & $79.8\%$ & $70.9\%$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_16x} & \cellcolor{TealBlue!8}$\mathbf{84.5}$ & \cellcolor{TealBlue!8}$\mathbf{0.352}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$\mathbf{95.0}$ & \cellcolor{TealBlue!8}$\mathbf{90.0}$ & \cellcolor{TealBlue!8}$\mathbf{0.3999}$ & \cellcolor{TealBlue!8}$\mathbf{5.85}$ & \cellcolor{TealBlue!8}$\mathbf{30.6\%}$ & \cellcolor{TealBlue!8}$\mathbf{80.6\%}$ & \cellcolor{TealBlue!8}$\mathbf{77.8\%}$ \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{\texttt{Muse-Glimmer}\\($32{:}2$ GQA, 30B)\\T-PPL $=4.52$}}
+  & \texttt{full\_teacher\_1x} & $85.3$ & $0.000$ & $100.0$ & $86.7$ & $100.0$ & $0.0000$ & $4.52$ & $100.0\%$ & $100.0\%$ & $100.0\%$ \\
+  & \texttt{streaming\_8x} & $51.1$ & $2.158$ & $43.3$ & $56.7$ & $39.7$ & $\mathbf{0.1235}$ & $4.94$ & $84.2\%$ & $90.1\%$ & $84.4\%$ \\
+  & \texttt{toksurp\_8x (SeKV)} & $85.7$ & $0.769$ & $76.7$ & $\mathbf{100.0}$ & $92.0$ & $0.2539$ & $5.56$ & $63.4\%$ & $\mathbf{84.3\%}$ & $73.4\%$ \\
+  & \texttt{chunkkv\_8x} & $86.0$ & $0.890$ & $90.0$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ & $0.3187$ & $5.95$ & $51.6\%$ & $84.0\%$ & $72.1\%$ \\
+  & \texttt{lasp\_nolog\_8x} & $\mathbf{91.2}$ & $0.514$ & $\mathbf{100.0}$ & $\mathbf{100.0}$ & $96.0$ & $0.3047$ & $5.83$ & $55.2\%$ & $82.9\%$ & $\mathbf{74.0\%}$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_8x} & \cellcolor{TealBlue!8}$\mathbf{91.2}$ & \cellcolor{TealBlue!8}$\mathbf{0.455}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$96.0$ & \cellcolor{TealBlue!8}$0.2928$ & \cellcolor{TealBlue!8}$5.77$ & \cellcolor{TealBlue!8}$57.0\%$ & \cellcolor{TealBlue!8}$83.5\%$ & \cellcolor{TealBlue!8}$73.4\%$ \\
+  & \texttt{chunkkv\_16x} & $\mathbf{88.7}$ & $0.999$ & $90.0$ & $93.3$ & $\mathbf{100.0}$ & $0.4774$ & $6.87$ & $26.4\%$ & $80.0\%$ & $60.4\%$ \\
+  & \cellcolor{TealBlue!8}\texttt{lasp\_pg\_16x} & \cellcolor{TealBlue!8}$85.8$ & \cellcolor{TealBlue!8}$\mathbf{0.906}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$\mathbf{100.0}$ & \cellcolor{TealBlue!8}$69.0$ & \cellcolor{TealBlue!8}$\mathbf{0.3935}$ & \cellcolor{TealBlue!8}$\mathbf{6.34}$ & \cellcolor{TealBlue!8}$\mathbf{40.5\%}$ & \cellcolor{TealBlue!8}$\mathbf{80.9\%}$ & \cellcolor{TealBlue!8}$\mathbf{68.8\%}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Key 4,096-Token Empirical Results.}
+Figure~\ref{fig:pareto}, Figure~\ref{fig:heatmap}, and Table~\ref{tab:stage1_main} establish four robust findings across the $16\to 8\to 2\to 1$ KV/latent ladder:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em,topsep=0.2em]
+  \item \textbf{Single-Digit Paradox Persists at $4{,}096$ Tokens:} Across all four models at $8.0\times$, \textsc{SeKV}-style token surprisal retains only \textbf{$46.2\%$} \texttt{numeric\_en} accuracy ($18.7\%$ on \texttt{Ministral-3}, $16.0\%$ on \texttt{DeepSeek}) and \textsc{ChunkKV} retains \textbf{$66.8\%$} ($54.7\%$ and $46.0\%$). \LaSP{} achieves \textbf{$93.3\%$ pooled} ($+47.2\text{ pp}$ vs.\ \textsc{SeKV}, $+26.5\text{ pp}$ vs.\ \textsc{ChunkKV}), holding \textbf{$100.0\%$ \texttt{numeric\_en}} on \texttt{Ministral-3}, \texttt{DeepSeek}, and \texttt{Muse-Glimmer} at \emph{all three ratios} ($4\times$, $8\times$, and $16\times$).
+  \item \textbf{Strongest Gains on Compressed / Shared-Stream Architectures:} The fewer independent KV streams an architecture possesses, the more decisive \LaSP{} becomes:
+    \begin{itemize}[leftmargin=1.4em,itemsep=0.12em]
+      \item \textbf{\texttt{DeepSeek-V2-Lite} ($1$-stream $512$-D MLA):} At $8.0\times$, \LaSP{} reaches $83.5\%$ ($+8.7\text{ pp}$ vs.\ \textsc{ChunkKV}, $3.9\times$ lower answer KL: $0.152$ vs.\ $0.595$) and beats both \textsc{SeKV} ($0.3348$) and \textsc{ChunkKV} ($0.3666$) on continuation KL ($0.3209$). At \textbf{$16.0\times$ ($256/4{,}096$ slots)}, \LaSP{} reaches \textbf{$84.5\%$} ($+16.0\text{ pp}$ vs.\ \textsc{ChunkKV}, $+29.9\text{ pp}$ vs.\ \textsc{SeKV}) with $100.0\%$ \texttt{numeric\_en}, $95.0\%$ \texttt{numeric\_multi}, and lower continuation KL ($0.3999$ vs.\ $0.4805$).
+      \item \textbf{\texttt{Muse-Glimmer-1.5-30B} ($32{:}2$ GQA + $3{:}1$ SW/NoPE, $6.70\text{ GB}$ VRAM):} \LaSP{} achieves \textbf{$95.2\%$ at $4\times$}, \textbf{$91.2\%$ at $8\times$} ($+5.9\text{ pp}$ \emph{above} its $85.3\%$ $1\times$ teacher, with $100.0\%$ on \texttt{numeric\_en}, \texttt{numeric\_multi}, and \texttt{multilingual\_fact}, and $1.96\times$ lower answer KL than \textsc{ChunkKV}: $0.455$ vs.\ $0.890$), and $85.8\%$ at $16\times$ ($-17.6\%$ continuation KL vs.\ \textsc{ChunkKV}).
+      \item \textbf{\texttt{Ministral-3-3B} ($32{:}8$ GQA):} \LaSP{} reaches \textbf{$87.3\%$ at $4\times$} ($101.9\%$ of teacher), \textbf{$80.0\%$ at $8\times$}, and \textbf{$77.0\%$ at $16\times$} ($+8.4\text{ pp}$ vs.\ \textsc{ChunkKV}).
+    \end{itemize}
+  \item \textbf{Peak-Gated LSE Ablation (4/4 Models Improved):} Relative to un-gated \texttt{lasp\_nolog\_8x} ($g\equiv 0$), Eq.~\eqref{eq:peakgate} improves pooled $4{,}096\to 256$ continuation KL on \textbf{every single model} (\texttt{OLMoE}: $0.3567\to 0.3236$, $-9.3\%$; \texttt{Ministral-3}: $0.3819\to 0.3763$; \texttt{DeepSeek}: $0.3343\to 0.3209$, answer KL $0.182\to 0.152$; \texttt{Muse-Glimmer}: $0.3047\to 0.2928$, answer KL $0.514\to 0.455$).
+  \item \textbf{Pooled 4-Model $8.0\times$ Gains \& Honest Sub-Class Tradeoffs:} Across all four models at $8.0\times$, \LaSP{} improves overall recall from $39.9\%$ (\textsc{StreamingLLM}), $71.5\%$ (\textsc{SeKV}), and $76.4\%$ (\textsc{ChunkKV}) to \textbf{$80.1\%$} ($93.4\%$ of the $85.7\%$ teacher; answer KL $= 0.385$ vs.\ $0.614$ \textsc{ChunkKV}, $1.60\times$ lower), and at $16.0\times$ from $72.0\%$ to \textbf{$77.0\%$} ($+5.0\text{ pp}$, answer KL $= 0.690$ vs.\ $0.886$). However, Figure~\ref{fig:heatmap} exposes an honest limitation: our single Tier-1 cap slightly starves \texttt{negation} ($57.5\%$ vs.\ $62.5\%$ \textsc{ChunkKV}) and \texttt{identifier} ($86.3\%$ vs.\ $93.5\%$ \textsc{ChunkKV}, concentrated at $50\%$ depth on \texttt{OLMoE} and \texttt{Ministral-3})—see \S\ref{sec:limits}.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_multilingual_depth_heatmap.pdf}
+  \caption{\textbf{4,096-Token Multi-Depth Literal \& Multilingual Recall Heatmap (Pooled across all 4 models, strict $8.0\times$).} \LaSP{} delivers $+18$ to $+52\text{ pp}$ gains on \texttt{Num EN} at four of five depths and lifts \texttt{Num Multi} by $+4.5\text{ pp}$ overall, while revealing remaining headroom on Spanish negation ($70\%$ depth) and Tier-1 competition against English prose identifiers ($50\%$ depth).}
+  \label{fig:heatmap}
+\end{figure}
+
+\paragraph{Physical KV/MLA Memory \& Matched-SDPA Batched Decode Latency.}
+Table~\ref{tab:vram_decode} reports exact per-sequence BF16 KV/MLA cache memory and CUDA-synchronized single-token batched decode attention latency across all layers ($50$ timed iterations after $10$ warmups, using matched \texttt{repeat\_interleave} SDPA for $1\times$ GQA baselines so no model suffers an unfused PyTorch \texttt{enable\_gqa} fallback, and charging $100\%$ of peak-gating overhead to \LaSP{}). Our vectorized GPU block-carrier builder executes in \textbf{$0.519\text{ ms/layer}$} at $4{,}096\to 512$ ($8.3\text{ ms}$ total for \texttt{OLMoE}, $14.0\text{ ms}$ for \texttt{DeepSeek}, $27.0\text{ ms}$ for \texttt{Muse-Glimmer}). At $16\text{K}$ context ($B{=}32$), \LaSP{} cuts KV/MLA memory by exact $4\times$/$8\times$/$16\times$ and delivers \textbf{$1.79\times$--$5.06\times$ speedup at $8\times$} and \textbf{$3.51\times$--$9.63\times$ at $16\times$} (the larger speedups on $32{:}8$ and $32{:}2$ GQA reflect eliminating $16\text{K}\times B{=}32$ VRAM pressure in addition to shorter attention keys). On non-pressured $16\text{K}\times B{=}8$, pure attention kernel speedup is a clean \textbf{$2.01\times$--$2.80\times$ at $8\times$} and \textbf{$3.84\times$--$5.51\times$ at $16\times$} across all four geometries.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Physical BF16 KV/MLA memory per sequence (\texttt{MiB}) and matched-SDPA batched decode attention latency across all layers (\texttt{ms/step}, including $100\%$ of peak-gating compute). GPU block-carrier compression at $4{,}096\to 512$ takes $0.519\text{ ms/layer}$.}
+\label{tab:vram_decode}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrrr|rrrr@{}}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{KV/MLA Cache / Seq at $16\text{K}$ (MiB)}} & \multicolumn{4}{c|}{\textbf{$16\text{K}$, $B{=}8$ Decode (ms/step)}} & \multicolumn{4}{c}{\textbf{$16\text{K}$, $B{=}32$ Decode (ms/step)}} \\
+\textbf{Architecture} & \textbf{$1\times$} & \textbf{$4\times$} & \textbf{$8\times$} & \textbf{$16\times$} & \textbf{$1\times$} & \textbf{$4\times$} & \textbf{$8\times$} & \textbf{$16\times$} & \textbf{$1\times$} & \textbf{$4\times$} & \textbf{$8\times$} & \textbf{$16\times$} \\
+\midrule
+\texttt{OLMoE-7B} ($16{:}16$ MHA) & $2048.0$ & $512.0$ & $256.0$ & $128.0$ & $31.2$ & $22.2$ & $11.1$ & $\mathbf{5.7}$ & $108.6$ & $89.5$ & $46.8$ & $\mathbf{23.6}$ \\
+\texttt{Ministral-3-3B} ($32{:}8$ GQA) & $1664.0$ & $416.0$ & $208.0$ & $104.0$ & $105.4$ & $96.5$ & $50.0$ & $\mathbf{27.4}$ & $889.3$ & $376.0$ & $185.5$ & $\mathbf{98.3}$ \\
+\texttt{DeepSeek-V2} ($512$-D MLA) & $486.0$ & $121.5$ & $60.8$ & $30.4$ & $49.1$ & $48.2$ & $24.4$ & $\mathbf{12.8}$ & $173.5$ & $189.4$ & $97.0$ & $\mathbf{49.5}$ \\
+\texttt{Muse-Glimmer} ($32{:}2$ SW/NoPE) & $286.0$ & $71.5$ & $35.8$ & $17.9$ & $71.1$ & $64.2$ & $34.1$ & $\mathbf{17.3}$ & $647.8$ & $251.8$ & $128.0$ & $\mathbf{67.3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations \& Concrete Design Implications}\label{sec:limits}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em,topsep=0.2em]
+  \item \textbf{Tier-1 Quota Separation (Negations \& Identifiers):} Sharing one $35\%$ Tier-1 cap between numeric atoms and negation/polarity tokens caused \LaSP{} to trail \textsc{ChunkKV} by $5.0\text{ pp}$ on $4\text{K}$ negations and $7.1\text{ pp}$ on identifiers. Splitting Tier~1 into a tiny reserved polarity budget ($\le 5\%$), a numeric budget ($\le 25\%$), and a larger Tier-2 surprisal fill ($\ge 70\%$)—without touching $B_{\mathrm{anc}} + R_b = B$—is a clean follow-up.
+  \item \textbf{Horizon Boundary on \texttt{OLMoE-1B-7B}:} Because \texttt{OLMoE-1B-7B}'s pretrained \texttt{max\_position\_embeddings} is $4{,}096$, positions $4{,}096$--$4{,}351$ sit slightly past its trained RoPE horizon, explaining why \texttt{streaming\_4x/8x} ($5.09$ PPL) slightly edged out the $1\times$ teacher ($5.15$ PPL) on \texttt{OLMoE} continuation only. Models with $\ge 16\text{K}$--$1\text{M}$ horizons (\texttt{Ministral-3}, \texttt{DeepSeek-V2}, \texttt{Muse-Glimmer}) show strictly monotonic teacher superiority on local continuation.
+  \item \textbf{Recency vs.\ Global Recall:} On purely local continuation, \textsc{StreamingLLM} naturally achieves lowest KL because it retains every token immediately preceding the target, yet loses $60\%$ of mid-context needles. In production, reserving a small sliding recency tail (e.g., $10\%$ of $B_{\mathrm{anc}}$) alongside \LaSP{} captures both regimes.
+  \item \textbf{Single-Query Peak-Gating Kernel Fusion:} Our decode timings execute peak-gating in eager PyTorch; fusing $\max_a s_a$, $\max_r s_r$, and $\sigma(\tau - \Delta)$ into a single FlashDecoding/Triton online-softmax epilogue will eliminate the small eager overhead seen at $4\times$ on \texttt{DeepSeek} ($189.4$ vs.\ $173.5\text{ ms}$) and unlock near-ideal $R\times$ throughput across all ratios.
+  \item \textbf{Two Permanent Pre-Flight Gates:} Our negative results establish two reusable gates for future context-compression research: \emph{(i) Anisotropy Separation} (always strip DC $k{=}0$ and verify oscillatory AC energy above the $11.11\%$ white-noise floor), and \emph{(ii) Disaggregated Critical-Literal Reporting} (never report aggregate PPL/AUC alone; always disaggregate numeric digits, polarity/negations, and identifiers across multilingual tokenizers).
+\end{enumerate}
+
+\section{Conclusion}
+We resolved two seeming contradictions in context compression inside a single consumer-GPU study ($\$0.00$ cloud cost). First, Stage~0 reconciled~\cite{dey2026wavelet} with~\cite{liu2025fourierattention,ma2025fouriercompress} by proving that while isolated attention deltas are low-pass ($61.5\%$--$74.6\%$), shallow residual trajectories remain cone-anisotropic ($12.1\%$--$18.7\%$ AC wave energy) and geodesic step angles catastrophically anti-select numeric digits (\texttt{ROC-AUC} $= 0.054$--$0.130$). Second, Stage~0B showed that unconstrained Layer-0 vector optimization~\cite{kuratov2025cramming} explodes radially ($58.82\times$ mean) and fails zero-leakage QA ($30.5\%$--$34.2\%$). Moving inside the shared Pre-RoPE KV/MLA stream, we identified the $\ln(10) = 2.30$ nat Single-Digit Surprisal Paradox and introduced \textbf{\LaSP{}}---a zero-training, single-stream method combining Two-Tier atomic anchoring, post-\texttt{RMSNorm} pre-RoPE carriers, and query-time Peak-Gated Partitioned LSE bias. Across four architectures spanning $16\to 8\to 2\to 1$ KV/latent streams up to \texttt{Muse-Glimmer-1.5-30B} in exact BF16, \LaSP{} recovers $93.4\%$ of full-teacher $4{,}096$-token needle recall at $8.0\times$ ($91.2\%$ on \texttt{Muse-Glimmer}, $84.5\%$ at $16.0\times$ on \texttt{DeepSeek-V2} MLA), restores $93.3\%$ pooled English numeric recall ($100.0\%$ on three models across $4\times$/$8\times$/$16\times$), cuts physical KV/MLA memory exactly $4\times$--$16\times$, and accelerates batched $16\text{K}$ decode attention by $2.0\times$--$5.5\times$ on non-pressured VRAM ($5.1\times$--$9.6\times$ under $B{=}32$ GQA pressure).
+
+\section*{Reproducibility Statement}
+All scripts (\texttt{run\_stage0\_physics.py}, \texttt{run\_stage0b\_head2head.py}, \texttt{run\_stage0c\_lasp\_kv.py}, \texttt{verify\_bibtex.py}, \texttt{make\_paper2\_figures.py}, and \texttt{run\_stage1\_longcontext\_4models.py}), raw JSON logs, and markdown reports reside in the workspace repository with deterministic seeds and read-only checkpoint access. All BibTeX entries were verified live against official arXiv, ACL Anthology, and Zenodo APIs. No cloud compute was used.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

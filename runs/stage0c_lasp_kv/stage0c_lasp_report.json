@@ -1,0 +1,3257 @@
+{
+  "args": {
+    "models": [
+      "olmoe",
+      "ministral3",
+      "deepseek"
+    ],
+    "contexts_per_split": 16,
+    "batch_size": 8
+  },
+  "total_elapsed_sec": 298.13,
+  "models": {
+    "olmoe": {
+      "model_label": "OLMoE-1B-7B-0924 (6.9B, 16:16 MHA + QK-Norm MoE, 50k BPE)",
+      "elapsed_sec": 47.26,
+      "chars_per_token_by_lang": {
+        "en": 6.36,
+        "fa": 1.3,
+        "ar": 1.41,
+        "zh": 0.68,
+        "code": 3.06,
+        "es": 3.7
+      },
+      "pooled_corpus": {
+        "0_no_prefix": {
+          "kl_nats": 0.5886,
+          "nll": 2.1573,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 0.0,
+          "top1_agree_all_pct": 76.12,
+          "top1_agree_numeric_pct": 58.95,
+          "top1_agree_negation_pct": 69.7,
+          "top1_agree_identifier_pct": 69.43,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "1_streaming_sink_recency_8x": {
+          "kl_nats": 0.2883,
+          "nll": 1.8722,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 56.0,
+          "top1_agree_all_pct": 83.23,
+          "top1_agree_numeric_pct": 66.59,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 77.09,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "2_norm_heavy_hitter_8x": {
+          "kl_nats": 0.8671,
+          "nll": 2.4405,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": -55.62,
+          "top1_agree_all_pct": 67.4,
+          "top1_agree_numeric_pct": 47.26,
+          "top1_agree_negation_pct": 60.61,
+          "top1_agree_identifier_pct": 58.77,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "3_token_surprisal_evict_8x": {
+          "kl_nats": 0.4344,
+          "nll": 2.0283,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 25.34,
+          "top1_agree_all_pct": 78.4,
+          "top1_agree_numeric_pct": 63.25,
+          "top1_agree_negation_pct": 69.7,
+          "top1_agree_identifier_pct": 74.64,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "kl_nats": 0.4399,
+          "nll": 2.0301,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 24.98,
+          "top1_agree_all_pct": 78.99,
+          "top1_agree_numeric_pct": 65.39,
+          "top1_agree_negation_pct": 63.64,
+          "top1_agree_identifier_pct": 74.94,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "kl_nats": 0.3815,
+          "nll": 1.9505,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 40.61,
+          "top1_agree_all_pct": 80.22,
+          "top1_agree_numeric_pct": 66.11,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 76.02,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "kl_nats": 0.3482,
+          "nll": 1.932,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 44.24,
+          "top1_agree_all_pct": 80.39,
+          "top1_agree_numeric_pct": 62.53,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 76.55,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "7_lasp_kv_direct32_8x": {
+          "kl_nats": 0.3,
+          "nll": 1.8925,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 52.0,
+          "top1_agree_all_pct": 82.43,
+          "top1_agree_numeric_pct": 65.16,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 78.01,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "8_lasp_kv_wave32_8x": {
+          "kl_nats": 0.3084,
+          "nll": 1.9003,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 50.47,
+          "top1_agree_all_pct": 82.64,
+          "top1_agree_numeric_pct": 65.63,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 77.7,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "kl_nats": 0.3395,
+          "nll": 1.9248,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 45.66,
+          "top1_agree_all_pct": 80.62,
+          "top1_agree_numeric_pct": 65.87,
+          "top1_agree_negation_pct": 75.76,
+          "top1_agree_identifier_pct": 77.16,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "kl_nats": 0.333,
+          "nll": 1.9195,
+          "teacher_nll": 1.6481,
+          "no_prefix_nll": 2.1573,
+          "prefix_benefit_retained_pct": 46.7,
+          "top1_agree_all_pct": 80.76,
+          "top1_agree_numeric_pct": 67.78,
+          "top1_agree_negation_pct": 81.82,
+          "top1_agree_identifier_pct": 77.55,
+          "counts": {
+            "total": 8128,
+            "numeric": 419,
+            "negation": 33,
+            "identifier": 1305
+          }
+        }
+      },
+      "splits": {
+        "val_prose": {
+          "elapsed_sec": 12.99,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.4454,
+              "nll": 2.3561,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 77.21,
+              "top1_agree_numeric_pct": 52.94,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 63.42,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.168,
+              "nll": 2.0594,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 62.2,
+              "top1_agree_all_pct": 85.78,
+              "top1_agree_numeric_pct": 70.59,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 75.1,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.523,
+              "nll": 2.4277,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": -15.02,
+              "top1_agree_all_pct": 72.59,
+              "top1_agree_numeric_pct": 70.59,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 63.81,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.3356,
+              "nll": 2.2351,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 25.37,
+              "top1_agree_all_pct": 78.69,
+              "top1_agree_numeric_pct": 64.71,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 67.7,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.334,
+              "nll": 2.2408,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 24.17,
+              "top1_agree_all_pct": 79.97,
+              "top1_agree_numeric_pct": 58.82,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 70.43,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.2033,
+              "nll": 2.0865,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 56.51,
+              "top1_agree_all_pct": 83.12,
+              "top1_agree_numeric_pct": 88.24,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 76.65,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.2215,
+              "nll": 2.1067,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 52.28,
+              "top1_agree_all_pct": 82.09,
+              "top1_agree_numeric_pct": 64.71,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 73.54,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.1845,
+              "nll": 2.0781,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 58.28,
+              "top1_agree_all_pct": 83.91,
+              "top1_agree_numeric_pct": 64.71,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 73.93,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.1933,
+              "nll": 2.0861,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 56.6,
+              "top1_agree_all_pct": 84.15,
+              "top1_agree_numeric_pct": 70.59,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 72.76,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.2178,
+              "nll": 2.1042,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 52.8,
+              "top1_agree_all_pct": 81.55,
+              "top1_agree_numeric_pct": 82.35,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 72.76,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2136,
+              "nll": 2.098,
+              "teacher_nll": 1.8791,
+              "no_prefix_nll": 2.3561,
+              "prefix_benefit_retained_pct": 54.1,
+              "top1_agree_all_pct": 82.14,
+              "top1_agree_numeric_pct": 82.35,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 73.15,
+              "counts": {
+                "total": 2032,
+                "numeric": 17,
+                "negation": 7,
+                "identifier": 257
+              }
+            }
+          }
+        },
+        "val_math": {
+          "elapsed_sec": 10.0,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.8547,
+              "nll": 2.5104,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 68.21,
+              "top1_agree_numeric_pct": 54.43,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 65.88,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.4625,
+              "nll": 2.1344,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 48.67,
+              "top1_agree_all_pct": 77.36,
+              "top1_agree_numeric_pct": 64.87,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 73.53,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 1.0689,
+              "nll": 2.7063,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": -25.36,
+              "top1_agree_all_pct": 61.22,
+              "top1_agree_numeric_pct": 42.72,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 52.94,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.5902,
+              "nll": 2.2586,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 32.6,
+              "top1_agree_all_pct": 71.36,
+              "top1_agree_numeric_pct": 58.86,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 70.59,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.622,
+              "nll": 2.2884,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 28.74,
+              "top1_agree_all_pct": 71.7,
+              "top1_agree_numeric_pct": 63.29,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 68.24,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.6097,
+              "nll": 2.2663,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 31.61,
+              "top1_agree_all_pct": 72.88,
+              "top1_agree_numeric_pct": 62.34,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 69.41,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.5517,
+              "nll": 2.2071,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 39.27,
+              "top1_agree_all_pct": 73.13,
+              "top1_agree_numeric_pct": 58.23,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 70.59,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.5067,
+              "nll": 2.1674,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 44.4,
+              "top1_agree_all_pct": 75.44,
+              "top1_agree_numeric_pct": 60.44,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 74.12,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.5163,
+              "nll": 2.172,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 43.81,
+              "top1_agree_all_pct": 75.79,
+              "top1_agree_numeric_pct": 62.03,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 75.29,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.5325,
+              "nll": 2.1901,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 41.47,
+              "top1_agree_all_pct": 73.67,
+              "top1_agree_numeric_pct": 61.71,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 70.0,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.5216,
+              "nll": 2.1831,
+              "teacher_nll": 1.7379,
+              "no_prefix_nll": 2.5104,
+              "prefix_benefit_retained_pct": 42.37,
+              "top1_agree_all_pct": 74.21,
+              "top1_agree_numeric_pct": 64.56,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 72.94,
+              "counts": {
+                "total": 2032,
+                "numeric": 316,
+                "negation": 9,
+                "identifier": 170
+              }
+            }
+          }
+        },
+        "val_code": {
+          "elapsed_sec": 9.96,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.553,
+              "nll": 1.2207,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 81.99,
+              "top1_agree_numeric_pct": 76.74,
+              "top1_agree_negation_pct": 63.64,
+              "top1_agree_identifier_pct": 70.99,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.2822,
+              "nll": 0.9393,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 53.46,
+              "top1_agree_all_pct": 87.75,
+              "top1_agree_numeric_pct": 76.74,
+              "top1_agree_negation_pct": 72.73,
+              "top1_agree_identifier_pct": 79.64,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.991,
+              "nll": 1.6593,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": -83.32,
+              "top1_agree_all_pct": 71.65,
+              "top1_agree_numeric_pct": 62.79,
+              "top1_agree_negation_pct": 54.55,
+              "top1_agree_identifier_pct": 59.46,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.3956,
+              "nll": 1.0768,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 27.34,
+              "top1_agree_all_pct": 84.69,
+              "top1_agree_numeric_pct": 83.72,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 79.28,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.3995,
+              "nll": 1.0856,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 25.68,
+              "top1_agree_all_pct": 85.43,
+              "top1_agree_numeric_pct": 76.74,
+              "top1_agree_negation_pct": 63.64,
+              "top1_agree_identifier_pct": 79.46,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.3781,
+              "nll": 1.0417,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 34.01,
+              "top1_agree_all_pct": 85.09,
+              "top1_agree_numeric_pct": 86.05,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 78.02,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.3179,
+              "nll": 0.9987,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 42.18,
+              "top1_agree_all_pct": 85.43,
+              "top1_agree_numeric_pct": 86.05,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 80.0,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.2719,
+              "nll": 0.9591,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 49.71,
+              "top1_agree_all_pct": 87.4,
+              "top1_agree_numeric_pct": 86.05,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 81.8,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.2946,
+              "nll": 0.98,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 45.74,
+              "top1_agree_all_pct": 87.3,
+              "top1_agree_numeric_pct": 86.05,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 79.82,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.3031,
+              "nll": 0.9902,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 43.8,
+              "top1_agree_all_pct": 86.47,
+              "top1_agree_numeric_pct": 83.72,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 80.9,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2887,
+              "nll": 0.9746,
+              "teacher_nll": 0.6944,
+              "no_prefix_nll": 1.2207,
+              "prefix_benefit_retained_pct": 46.77,
+              "top1_agree_all_pct": 86.66,
+              "top1_agree_numeric_pct": 81.4,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 81.26,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 11,
+                "identifier": 555
+              }
+            }
+          }
+        },
+        "val_mixed_switch": {
+          "elapsed_sec": 9.99,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.5014,
+              "nll": 2.542,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 77.07,
+              "top1_agree_numeric_pct": 76.74,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 73.37,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.2407,
+              "nll": 2.3555,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 71.44,
+              "top1_agree_all_pct": 82.04,
+              "top1_agree_numeric_pct": 67.44,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 76.16,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.8854,
+              "nll": 2.9688,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": -163.47,
+              "top1_agree_all_pct": 64.12,
+              "top1_agree_numeric_pct": 55.81,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 56.66,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.4163,
+              "nll": 2.5427,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": -0.27,
+              "top1_agree_all_pct": 78.84,
+              "top1_agree_numeric_pct": 74.42,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 74.3,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.4039,
+              "nll": 2.5056,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 13.95,
+              "top1_agree_all_pct": 78.84,
+              "top1_agree_numeric_pct": 72.09,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 74.3,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.3347,
+              "nll": 2.4075,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 51.55,
+              "top1_agree_all_pct": 79.77,
+              "top1_agree_numeric_pct": 65.12,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 75.54,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.3016,
+              "nll": 2.4157,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 48.41,
+              "top1_agree_all_pct": 80.91,
+              "top1_agree_numeric_pct": 69.77,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 76.16,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.237,
+              "nll": 2.3656,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 67.59,
+              "top1_agree_all_pct": 82.97,
+              "top1_agree_numeric_pct": 79.07,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 76.78,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.2295,
+              "nll": 2.3632,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 68.52,
+              "top1_agree_all_pct": 83.32,
+              "top1_agree_numeric_pct": 69.77,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 79.26,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.3046,
+              "nll": 2.4147,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 48.78,
+              "top1_agree_all_pct": 80.81,
+              "top1_agree_numeric_pct": 72.09,
+              "top1_agree_negation_pct": 50.0,
+              "top1_agree_identifier_pct": 78.02,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.3079,
+              "nll": 2.4224,
+              "teacher_nll": 2.281,
+              "no_prefix_nll": 2.542,
+              "prefix_benefit_retained_pct": 45.84,
+              "top1_agree_all_pct": 80.02,
+              "top1_agree_numeric_pct": 72.09,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 77.09,
+              "counts": {
+                "total": 2032,
+                "numeric": 43,
+                "negation": 6,
+                "identifier": 323
+              }
+            }
+          }
+        }
+      },
+      "multilingual_needles": {
+        "full_teacher_1x": {
+          "answer_kl_nats": 0.0,
+          "overall_acc_pct": 85.0,
+          "teacher_agree_pct": 100.0,
+          "numeric_acc_pct": 83.33,
+          "negation_acc_pct": 70.0,
+          "identifier_acc_pct": 95.83,
+          "multilingual_fact_acc_pct": 93.33
+        },
+        "0_no_prefix": {
+          "answer_kl_nats": 2.7892,
+          "overall_acc_pct": 35.25,
+          "teacher_agree_pct": 32.75,
+          "numeric_acc_pct": 5.56,
+          "negation_acc_pct": 50.0,
+          "identifier_acc_pct": 25.3,
+          "multilingual_fact_acc_pct": 64.1
+        },
+        "1_streaming_sink_recency_8x": {
+          "answer_kl_nats": 2.6161,
+          "overall_acc_pct": 30.79,
+          "teacher_agree_pct": 41.62,
+          "numeric_acc_pct": 5.56,
+          "negation_acc_pct": 30.0,
+          "identifier_acc_pct": 27.98,
+          "multilingual_fact_acc_pct": 64.1
+        },
+        "2_norm_heavy_hitter_8x": {
+          "answer_kl_nats": 3.4998,
+          "overall_acc_pct": 24.9,
+          "teacher_agree_pct": 22.4,
+          "numeric_acc_pct": 5.56,
+          "negation_acc_pct": 50.0,
+          "identifier_acc_pct": 16.31,
+          "multilingual_fact_acc_pct": 29.9
+        },
+        "3_token_surprisal_evict_8x": {
+          "answer_kl_nats": 1.3231,
+          "overall_acc_pct": 51.48,
+          "teacher_agree_pct": 51.48,
+          "numeric_acc_pct": 22.22,
+          "negation_acc_pct": 70.0,
+          "identifier_acc_pct": 56.43,
+          "multilingual_fact_acc_pct": 64.1
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "answer_kl_nats": 1.9241,
+          "overall_acc_pct": 46.08,
+          "teacher_agree_pct": 48.58,
+          "numeric_acc_pct": 22.22,
+          "negation_acc_pct": 50.0,
+          "identifier_acc_pct": 33.63,
+          "multilingual_fact_acc_pct": 80.76
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "answer_kl_nats": 0.9633,
+          "overall_acc_pct": 68.12,
+          "teacher_agree_pct": 68.95,
+          "numeric_acc_pct": 61.11,
+          "negation_acc_pct": 90.0,
+          "identifier_acc_pct": 47.98,
+          "multilingual_fact_acc_pct": 70.76
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "answer_kl_nats": 1.2749,
+          "overall_acc_pct": 57.45,
+          "teacher_agree_pct": 58.29,
+          "numeric_acc_pct": 44.44,
+          "negation_acc_pct": 90.0,
+          "identifier_acc_pct": 27.98,
+          "multilingual_fact_acc_pct": 64.1
+        },
+        "7_lasp_kv_direct32_8x": {
+          "answer_kl_nats": 1.5999,
+          "overall_acc_pct": 50.2,
+          "teacher_agree_pct": 52.7,
+          "numeric_acc_pct": 44.44,
+          "negation_acc_pct": 70.0,
+          "identifier_acc_pct": 21.73,
+          "multilingual_fact_acc_pct": 60.1
+        },
+        "8_lasp_kv_wave32_8x": {
+          "answer_kl_nats": 1.5317,
+          "overall_acc_pct": 50.2,
+          "teacher_agree_pct": 52.7,
+          "numeric_acc_pct": 44.44,
+          "negation_acc_pct": 70.0,
+          "identifier_acc_pct": 21.73,
+          "multilingual_fact_acc_pct": 60.1
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "answer_kl_nats": 0.7521,
+          "overall_acc_pct": 68.46,
+          "teacher_agree_pct": 69.3,
+          "numeric_acc_pct": 61.11,
+          "negation_acc_pct": 90.0,
+          "identifier_acc_pct": 58.04,
+          "multilingual_fact_acc_pct": 64.1
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "answer_kl_nats": 0.5385,
+          "overall_acc_pct": 66.8,
+          "teacher_agree_pct": 69.3,
+          "numeric_acc_pct": 61.11,
+          "negation_acc_pct": 70.0,
+          "identifier_acc_pct": 74.7,
+          "multilingual_fact_acc_pct": 64.1
+        }
+      }
+    },
+    "ministral3": {
+      "model_label": "Ministral-3-3B-Instruct-2512-BF16 (Mistral 3 Dense 32:8 GQA + Llama-4 Scale + Tekken 131k)",
+      "elapsed_sec": 94.73,
+      "chars_per_token_by_lang": {
+        "en": 6.16,
+        "fa": 3.3,
+        "ar": 3.92,
+        "zh": 0.92,
+        "code": 3.76,
+        "es": 4.78
+      },
+      "pooled_corpus": {
+        "0_no_prefix": {
+          "kl_nats": 0.6754,
+          "nll": 2.3006,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 0.0,
+          "top1_agree_all_pct": 72.44,
+          "top1_agree_numeric_pct": 70.05,
+          "top1_agree_negation_pct": 74.29,
+          "top1_agree_identifier_pct": 68.01,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "1_streaming_sink_recency_8x": {
+          "kl_nats": 0.2801,
+          "nll": 1.9222,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 60.73,
+          "top1_agree_all_pct": 82.66,
+          "top1_agree_numeric_pct": 76.48,
+          "top1_agree_negation_pct": 80.0,
+          "top1_agree_identifier_pct": 79.4,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "2_norm_heavy_hitter_8x": {
+          "kl_nats": 5.6031,
+          "nll": 7.2514,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": -794.49,
+          "top1_agree_all_pct": 12.12,
+          "top1_agree_numeric_pct": 22.5,
+          "top1_agree_negation_pct": 2.86,
+          "top1_agree_identifier_pct": 6.74,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "3_token_surprisal_evict_8x": {
+          "kl_nats": 0.3907,
+          "nll": 2.0324,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 43.04,
+          "top1_agree_all_pct": 77.93,
+          "top1_agree_numeric_pct": 74.96,
+          "top1_agree_negation_pct": 80.0,
+          "top1_agree_identifier_pct": 77.6,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "kl_nats": 0.3844,
+          "nll": 2.0273,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 43.86,
+          "top1_agree_all_pct": 78.86,
+          "top1_agree_numeric_pct": 74.96,
+          "top1_agree_negation_pct": 80.0,
+          "top1_agree_identifier_pct": 76.63,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "kl_nats": 0.3987,
+          "nll": 2.037,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 42.3,
+          "top1_agree_all_pct": 78.74,
+          "top1_agree_numeric_pct": 83.25,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 75.06,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "kl_nats": 0.3516,
+          "nll": 1.9947,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 49.09,
+          "top1_agree_all_pct": 78.75,
+          "top1_agree_numeric_pct": 75.97,
+          "top1_agree_negation_pct": 77.14,
+          "top1_agree_identifier_pct": 77.83,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "7_lasp_kv_direct32_8x": {
+          "kl_nats": 0.3305,
+          "nll": 1.9788,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 51.64,
+          "top1_agree_all_pct": 79.82,
+          "top1_agree_numeric_pct": 76.65,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 77.45,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "8_lasp_kv_wave32_8x": {
+          "kl_nats": 0.3362,
+          "nll": 1.9821,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 51.12,
+          "top1_agree_all_pct": 79.54,
+          "top1_agree_numeric_pct": 76.31,
+          "top1_agree_negation_pct": 82.86,
+          "top1_agree_identifier_pct": 77.08,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "kl_nats": 0.3386,
+          "nll": 1.9838,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 50.84,
+          "top1_agree_all_pct": 79.38,
+          "top1_agree_numeric_pct": 79.7,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 77.0,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "kl_nats": 0.3326,
+          "nll": 1.9777,
+          "teacher_nll": 1.6775,
+          "no_prefix_nll": 2.3006,
+          "prefix_benefit_retained_pct": 51.82,
+          "top1_agree_all_pct": 79.27,
+          "top1_agree_numeric_pct": 79.7,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 77.0,
+          "counts": {
+            "total": 8128,
+            "numeric": 591,
+            "negation": 35,
+            "identifier": 1335
+          }
+        }
+      },
+      "splits": {
+        "val_prose": {
+          "elapsed_sec": 22.66,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.5069,
+              "nll": 2.419,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 71.01,
+              "top1_agree_numeric_pct": 87.8,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 67.01,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.1493,
+              "nll": 2.0635,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 72.07,
+              "top1_agree_all_pct": 82.04,
+              "top1_agree_numeric_pct": 85.37,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 78.47,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 5.6653,
+              "nll": 7.5044,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": -1030.79,
+              "top1_agree_all_pct": 11.86,
+              "top1_agree_numeric_pct": 21.95,
+              "top1_agree_negation_pct": 0.0,
+              "top1_agree_identifier_pct": 6.6,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.2761,
+              "nll": 2.1837,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 47.7,
+              "top1_agree_all_pct": 78.35,
+              "top1_agree_numeric_pct": 90.24,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 78.82,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.2651,
+              "nll": 2.1669,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 51.11,
+              "top1_agree_all_pct": 78.4,
+              "top1_agree_numeric_pct": 87.8,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 76.39,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.2004,
+              "nll": 2.1194,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 60.74,
+              "top1_agree_all_pct": 80.17,
+              "top1_agree_numeric_pct": 90.24,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 78.47,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.2124,
+              "nll": 2.1304,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 58.5,
+              "top1_agree_all_pct": 79.53,
+              "top1_agree_numeric_pct": 85.37,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 76.04,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.1894,
+              "nll": 2.1097,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 62.7,
+              "top1_agree_all_pct": 80.76,
+              "top1_agree_numeric_pct": 87.8,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 77.78,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.1995,
+              "nll": 2.1172,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 61.18,
+              "top1_agree_all_pct": 80.61,
+              "top1_agree_numeric_pct": 85.37,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 77.43,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.211,
+              "nll": 2.1223,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 60.15,
+              "top1_agree_all_pct": 80.07,
+              "top1_agree_numeric_pct": 90.24,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 77.78,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2029,
+              "nll": 2.1099,
+              "teacher_nll": 1.9257,
+              "no_prefix_nll": 2.419,
+              "prefix_benefit_retained_pct": 62.66,
+              "top1_agree_all_pct": 79.72,
+              "top1_agree_numeric_pct": 90.24,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 76.74,
+              "counts": {
+                "total": 2032,
+                "numeric": 41,
+                "negation": 5,
+                "identifier": 288
+              }
+            }
+          }
+        },
+        "val_math": {
+          "elapsed_sec": 22.25,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.8467,
+              "nll": 2.2888,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 68.41,
+              "top1_agree_numeric_pct": 67.39,
+              "top1_agree_negation_pct": 77.78,
+              "top1_agree_identifier_pct": 58.89,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.4166,
+              "nll": 1.8883,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 50.54,
+              "top1_agree_all_pct": 77.81,
+              "top1_agree_numeric_pct": 74.46,
+              "top1_agree_negation_pct": 77.78,
+              "top1_agree_identifier_pct": 67.78,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 4.8116,
+              "nll": 6.2936,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": -505.43,
+              "top1_agree_all_pct": 14.12,
+              "top1_agree_numeric_pct": 24.46,
+              "top1_agree_negation_pct": 11.11,
+              "top1_agree_identifier_pct": 2.22,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.5367,
+              "nll": 1.9929,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 37.34,
+              "top1_agree_all_pct": 71.8,
+              "top1_agree_numeric_pct": 72.28,
+              "top1_agree_negation_pct": 77.78,
+              "top1_agree_identifier_pct": 67.78,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.5133,
+              "nll": 1.9795,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 39.03,
+              "top1_agree_all_pct": 73.97,
+              "top1_agree_numeric_pct": 74.46,
+              "top1_agree_negation_pct": 77.78,
+              "top1_agree_identifier_pct": 64.44,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.5511,
+              "nll": 2.0108,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 35.08,
+              "top1_agree_all_pct": 74.02,
+              "top1_agree_numeric_pct": 80.16,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 60.0,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.488,
+              "nll": 1.9542,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 42.23,
+              "top1_agree_all_pct": 73.08,
+              "top1_agree_numeric_pct": 73.91,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 67.22,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.4632,
+              "nll": 1.9329,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 44.91,
+              "top1_agree_all_pct": 75.49,
+              "top1_agree_numeric_pct": 74.46,
+              "top1_agree_negation_pct": 88.89,
+              "top1_agree_identifier_pct": 68.89,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.4683,
+              "nll": 1.9323,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 44.99,
+              "top1_agree_all_pct": 74.61,
+              "top1_agree_numeric_pct": 74.18,
+              "top1_agree_negation_pct": 77.78,
+              "top1_agree_identifier_pct": 65.56,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.468,
+              "nll": 1.9334,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 44.86,
+              "top1_agree_all_pct": 74.56,
+              "top1_agree_numeric_pct": 76.63,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 65.0,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.465,
+              "nll": 1.932,
+              "teacher_nll": 1.4964,
+              "no_prefix_nll": 2.2888,
+              "prefix_benefit_retained_pct": 45.02,
+              "top1_agree_all_pct": 73.92,
+              "top1_agree_numeric_pct": 76.63,
+              "top1_agree_negation_pct": 66.67,
+              "top1_agree_identifier_pct": 64.44,
+              "counts": {
+                "total": 2032,
+                "numeric": 368,
+                "negation": 9,
+                "identifier": 180
+              }
+            }
+          }
+        },
+        "val_code": {
+          "elapsed_sec": 22.25,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.8123,
+              "nll": 1.5843,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 77.12,
+              "top1_agree_numeric_pct": 68.09,
+              "top1_agree_negation_pct": 63.64,
+              "top1_agree_identifier_pct": 71.74,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.4243,
+              "nll": 1.1954,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 50.08,
+              "top1_agree_all_pct": 84.94,
+              "top1_agree_numeric_pct": 77.66,
+              "top1_agree_negation_pct": 72.73,
+              "top1_agree_identifier_pct": 80.56,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 6.9107,
+              "nll": 7.718,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": -789.95,
+              "top1_agree_all_pct": 11.71,
+              "top1_agree_numeric_pct": 23.4,
+              "top1_agree_negation_pct": 0.0,
+              "top1_agree_identifier_pct": 9.02,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.442,
+              "nll": 1.2386,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 44.51,
+              "top1_agree_all_pct": 84.25,
+              "top1_agree_numeric_pct": 73.4,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 83.17,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.4612,
+              "nll": 1.2545,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 42.48,
+              "top1_agree_all_pct": 84.4,
+              "top1_agree_numeric_pct": 69.15,
+              "top1_agree_negation_pct": 72.73,
+              "top1_agree_identifier_pct": 82.57,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.5403,
+              "nll": 1.3116,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 35.12,
+              "top1_agree_all_pct": 82.04,
+              "top1_agree_numeric_pct": 91.49,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 77.56,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.4375,
+              "nll": 1.2102,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 48.17,
+              "top1_agree_all_pct": 83.46,
+              "top1_agree_numeric_pct": 76.6,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 82.16,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.4216,
+              "nll": 1.2071,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 48.57,
+              "top1_agree_all_pct": 83.71,
+              "top1_agree_numeric_pct": 76.6,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 81.96,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.4323,
+              "nll": 1.2103,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 48.16,
+              "top1_agree_all_pct": 83.71,
+              "top1_agree_numeric_pct": 77.66,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 82.16,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.3919,
+              "nll": 1.1762,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 52.56,
+              "top1_agree_all_pct": 84.5,
+              "top1_agree_numeric_pct": 85.11,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 83.37,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.3819,
+              "nll": 1.1639,
+              "teacher_nll": 0.8078,
+              "no_prefix_nll": 1.5843,
+              "prefix_benefit_retained_pct": 54.14,
+              "top1_agree_all_pct": 84.89,
+              "top1_agree_numeric_pct": 88.3,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 82.36,
+              "counts": {
+                "total": 2032,
+                "numeric": 94,
+                "negation": 11,
+                "identifier": 499
+              }
+            }
+          }
+        },
+        "val_mixed_switch": {
+          "elapsed_sec": 22.23,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.5357,
+              "nll": 2.9103,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 73.23,
+              "top1_agree_numeric_pct": 75.0,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 68.21,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.1302,
+              "nll": 2.5414,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 85.71,
+              "top1_agree_all_pct": 85.88,
+              "top1_agree_numeric_pct": 79.55,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 84.24,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 5.0249,
+              "nll": 7.4895,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": -1063.97,
+              "top1_agree_all_pct": 10.78,
+              "top1_agree_numeric_pct": 13.64,
+              "top1_agree_negation_pct": 0.0,
+              "top1_agree_identifier_pct": 5.98,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.3082,
+              "nll": 2.7144,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 45.52,
+              "top1_agree_all_pct": 77.31,
+              "top1_agree_numeric_pct": 80.68,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 73.91,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.2979,
+              "nll": 2.7084,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 46.92,
+              "top1_agree_all_pct": 78.69,
+              "top1_agree_numeric_pct": 77.27,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 74.73,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.3028,
+              "nll": 2.7064,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 47.39,
+              "top1_agree_all_pct": 78.74,
+              "top1_agree_numeric_pct": 84.09,
+              "top1_agree_negation_pct": 90.0,
+              "top1_agree_identifier_pct": 76.36,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.2684,
+              "nll": 2.684,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 52.6,
+              "top1_agree_all_pct": 78.94,
+              "top1_agree_numeric_pct": 79.55,
+              "top1_agree_negation_pct": 70.0,
+              "top1_agree_identifier_pct": 78.53,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.2477,
+              "nll": 2.6655,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 56.89,
+              "top1_agree_all_pct": 79.33,
+              "top1_agree_numeric_pct": 80.68,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 75.27,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.2448,
+              "nll": 2.6684,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 56.22,
+              "top1_agree_all_pct": 79.23,
+              "top1_agree_numeric_pct": 79.55,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 75.54,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.2836,
+              "nll": 2.7034,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 48.08,
+              "top1_agree_all_pct": 78.4,
+              "top1_agree_numeric_pct": 81.82,
+              "top1_agree_negation_pct": 90.0,
+              "top1_agree_identifier_pct": 73.64,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2806,
+              "nll": 2.705,
+              "teacher_nll": 2.4799,
+              "no_prefix_nll": 2.9103,
+              "prefix_benefit_retained_pct": 47.71,
+              "top1_agree_all_pct": 78.54,
+              "top1_agree_numeric_pct": 78.41,
+              "top1_agree_negation_pct": 90.0,
+              "top1_agree_identifier_pct": 76.09,
+              "counts": {
+                "total": 2032,
+                "numeric": 88,
+                "negation": 10,
+                "identifier": 368
+              }
+            }
+          }
+        }
+      },
+      "multilingual_needles": {
+        "full_teacher_1x": {
+          "answer_kl_nats": 0.0,
+          "overall_acc_pct": 85.42,
+          "teacher_agree_pct": 100.0,
+          "numeric_acc_pct": 100.0,
+          "negation_acc_pct": 80.0,
+          "identifier_acc_pct": 95.83,
+          "multilingual_fact_acc_pct": 65.0
+        },
+        "0_no_prefix": {
+          "answer_kl_nats": 2.8178,
+          "overall_acc_pct": 24.75,
+          "teacher_agree_pct": 36.0,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 16.67,
+          "multilingual_fact_acc_pct": 35.0
+        },
+        "1_streaming_sink_recency_8x": {
+          "answer_kl_nats": 2.5579,
+          "overall_acc_pct": 25.17,
+          "teacher_agree_pct": 36.42,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 18.75,
+          "multilingual_fact_acc_pct": 35.0
+        },
+        "2_norm_heavy_hitter_8x": {
+          "answer_kl_nats": 8.1887,
+          "overall_acc_pct": 1.83,
+          "teacher_agree_pct": 1.83,
+          "numeric_acc_pct": 6.11,
+          "negation_acc_pct": 0.0,
+          "identifier_acc_pct": 0.0,
+          "multilingual_fact_acc_pct": 0.0
+        },
+        "3_token_surprisal_evict_8x": {
+          "answer_kl_nats": 1.3148,
+          "overall_acc_pct": 41.83,
+          "teacher_agree_pct": 56.42,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 52.08,
+          "multilingual_fact_acc_pct": 55.0
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "answer_kl_nats": 1.7785,
+          "overall_acc_pct": 31.83,
+          "teacher_agree_pct": 46.42,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 27.08,
+          "multilingual_fact_acc_pct": 55.0
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "answer_kl_nats": 1.6235,
+          "overall_acc_pct": 47.0,
+          "teacher_agree_pct": 60.75,
+          "numeric_acc_pct": 83.06,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 41.67,
+          "multilingual_fact_acc_pct": 35.0
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "answer_kl_nats": 1.4108,
+          "overall_acc_pct": 40.0,
+          "teacher_agree_pct": 48.75,
+          "numeric_acc_pct": 34.72,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 54.17,
+          "multilingual_fact_acc_pct": 55.0
+        },
+        "7_lasp_kv_direct32_8x": {
+          "answer_kl_nats": 1.3917,
+          "overall_acc_pct": 39.75,
+          "teacher_agree_pct": 53.5,
+          "numeric_acc_pct": 33.89,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 54.17,
+          "multilingual_fact_acc_pct": 55.0
+        },
+        "8_lasp_kv_wave32_8x": {
+          "answer_kl_nats": 1.5366,
+          "overall_acc_pct": 35.58,
+          "teacher_agree_pct": 49.33,
+          "numeric_acc_pct": 31.11,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 37.5,
+          "multilingual_fact_acc_pct": 55.0
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "answer_kl_nats": 0.8615,
+          "overall_acc_pct": 71.25,
+          "teacher_agree_pct": 75.0,
+          "numeric_acc_pct": 95.83,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 68.75,
+          "multilingual_fact_acc_pct": 75.0
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "answer_kl_nats": 0.8289,
+          "overall_acc_pct": 66.25,
+          "teacher_agree_pct": 72.5,
+          "numeric_acc_pct": 95.83,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 68.75,
+          "multilingual_fact_acc_pct": 55.0
+        }
+      }
+    },
+    "deepseek": {
+      "model_label": "DeepSeek-V2-Lite (15.7B, 27L, Shared 512-D MLA + YaRN + Shared Experts, 100k BPE)",
+      "elapsed_sec": 118.31,
+      "chars_per_token_by_lang": {
+        "en": 6.61,
+        "fa": 1.19,
+        "ar": 1.15,
+        "zh": 1.53,
+        "code": 3.15,
+        "es": 4.08
+      },
+      "pooled_corpus": {
+        "0_no_prefix": {
+          "kl_nats": 0.5428,
+          "nll": 2.0887,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 0.0,
+          "top1_agree_all_pct": 77.3,
+          "top1_agree_numeric_pct": 78.29,
+          "top1_agree_negation_pct": 65.71,
+          "top1_agree_identifier_pct": 70.91,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "1_streaming_sink_recency_8x": {
+          "kl_nats": 0.2393,
+          "nll": 1.8107,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 55.9,
+          "top1_agree_all_pct": 85.53,
+          "top1_agree_numeric_pct": 83.66,
+          "top1_agree_negation_pct": 74.29,
+          "top1_agree_identifier_pct": 81.14,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "2_norm_heavy_hitter_8x": {
+          "kl_nats": 0.2551,
+          "nll": 1.8133,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 55.37,
+          "top1_agree_all_pct": 84.61,
+          "top1_agree_numeric_pct": 83.66,
+          "top1_agree_negation_pct": 77.14,
+          "top1_agree_identifier_pct": 79.39,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "3_token_surprisal_evict_8x": {
+          "kl_nats": 0.3809,
+          "nll": 1.9418,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 29.53,
+          "top1_agree_all_pct": 80.54,
+          "top1_agree_numeric_pct": 81.71,
+          "top1_agree_negation_pct": 71.43,
+          "top1_agree_identifier_pct": 76.97,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "kl_nats": 0.3883,
+          "nll": 1.9473,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 28.42,
+          "top1_agree_all_pct": 81.1,
+          "top1_agree_numeric_pct": 81.22,
+          "top1_agree_negation_pct": 68.57,
+          "top1_agree_identifier_pct": 76.06,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "kl_nats": 0.3195,
+          "nll": 1.8776,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 42.45,
+          "top1_agree_all_pct": 82.25,
+          "top1_agree_numeric_pct": 85.37,
+          "top1_agree_negation_pct": 82.86,
+          "top1_agree_identifier_pct": 77.95,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "kl_nats": 0.2884,
+          "nll": 1.8391,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 50.19,
+          "top1_agree_all_pct": 82.62,
+          "top1_agree_numeric_pct": 81.95,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 79.02,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "7_lasp_kv_direct32_8x": {
+          "kl_nats": 0.2529,
+          "nll": 1.8127,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 55.5,
+          "top1_agree_all_pct": 84.42,
+          "top1_agree_numeric_pct": 83.41,
+          "top1_agree_negation_pct": 85.71,
+          "top1_agree_identifier_pct": 79.47,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "8_lasp_kv_wave32_8x": {
+          "kl_nats": 0.2598,
+          "nll": 1.8207,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 53.89,
+          "top1_agree_all_pct": 83.98,
+          "top1_agree_numeric_pct": 84.39,
+          "top1_agree_negation_pct": 88.57,
+          "top1_agree_identifier_pct": 78.79,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "kl_nats": 0.2785,
+          "nll": 1.8375,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 50.52,
+          "top1_agree_all_pct": 83.07,
+          "top1_agree_numeric_pct": 84.15,
+          "top1_agree_negation_pct": 82.86,
+          "top1_agree_identifier_pct": 77.73,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "kl_nats": 0.2768,
+          "nll": 1.8335,
+          "teacher_nll": 1.5914,
+          "no_prefix_nll": 2.0887,
+          "prefix_benefit_retained_pct": 51.31,
+          "top1_agree_all_pct": 82.82,
+          "top1_agree_numeric_pct": 84.88,
+          "top1_agree_negation_pct": 77.14,
+          "top1_agree_identifier_pct": 77.65,
+          "counts": {
+            "total": 8128,
+            "numeric": 410,
+            "negation": 35,
+            "identifier": 1320
+          }
+        }
+      },
+      "splits": {
+        "val_prose": {
+          "elapsed_sec": 27.83,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.4646,
+              "nll": 2.3783,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 75.94,
+              "top1_agree_numeric_pct": 79.03,
+              "top1_agree_negation_pct": 70.0,
+              "top1_agree_identifier_pct": 68.35,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.1532,
+              "nll": 2.0658,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 67.85,
+              "top1_agree_all_pct": 85.09,
+              "top1_agree_numeric_pct": 82.26,
+              "top1_agree_negation_pct": 70.0,
+              "top1_agree_identifier_pct": 78.06,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.1681,
+              "nll": 2.0852,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 63.63,
+              "top1_agree_all_pct": 84.69,
+              "top1_agree_numeric_pct": 85.48,
+              "top1_agree_negation_pct": 70.0,
+              "top1_agree_identifier_pct": 77.64,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.3513,
+              "nll": 2.2681,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 23.93,
+              "top1_agree_all_pct": 79.82,
+              "top1_agree_numeric_pct": 80.65,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 74.26,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.3193,
+              "nll": 2.2395,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 30.14,
+              "top1_agree_all_pct": 80.02,
+              "top1_agree_numeric_pct": 79.03,
+              "top1_agree_negation_pct": 70.0,
+              "top1_agree_identifier_pct": 73.84,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.2164,
+              "nll": 2.116,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 56.95,
+              "top1_agree_all_pct": 82.19,
+              "top1_agree_numeric_pct": 87.1,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 74.68,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.2357,
+              "nll": 2.1412,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 51.47,
+              "top1_agree_all_pct": 81.35,
+              "top1_agree_numeric_pct": 80.65,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 75.53,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.1771,
+              "nll": 2.0884,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 62.95,
+              "top1_agree_all_pct": 84.69,
+              "top1_agree_numeric_pct": 85.48,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 77.64,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.1838,
+              "nll": 2.0973,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 61.01,
+              "top1_agree_all_pct": 84.15,
+              "top1_agree_numeric_pct": 87.1,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 76.37,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.2115,
+              "nll": 2.1327,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 53.33,
+              "top1_agree_all_pct": 82.63,
+              "top1_agree_numeric_pct": 83.87,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 73.42,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2294,
+              "nll": 2.1442,
+              "teacher_nll": 1.9177,
+              "no_prefix_nll": 2.3783,
+              "prefix_benefit_retained_pct": 50.83,
+              "top1_agree_all_pct": 82.14,
+              "top1_agree_numeric_pct": 80.65,
+              "top1_agree_negation_pct": 80.0,
+              "top1_agree_identifier_pct": 73.84,
+              "counts": {
+                "total": 2032,
+                "numeric": 62,
+                "negation": 10,
+                "identifier": 237
+              }
+            }
+          }
+        },
+        "val_math": {
+          "elapsed_sec": 24.73,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.6707,
+              "nll": 2.4142,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 72.24,
+              "top1_agree_numeric_pct": 74.89,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 65.38,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.3624,
+              "nll": 2.1257,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 45.87,
+              "top1_agree_all_pct": 83.12,
+              "top1_agree_numeric_pct": 83.41,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 78.63,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.3481,
+              "nll": 2.0789,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 53.29,
+              "top1_agree_all_pct": 80.95,
+              "top1_agree_numeric_pct": 81.17,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 74.36,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.4935,
+              "nll": 2.2463,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 26.69,
+              "top1_agree_all_pct": 75.79,
+              "top1_agree_numeric_pct": 78.03,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 70.94,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.4787,
+              "nll": 2.2341,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 28.63,
+              "top1_agree_all_pct": 77.76,
+              "top1_agree_numeric_pct": 79.82,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 73.08,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.4499,
+              "nll": 2.2028,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 33.6,
+              "top1_agree_all_pct": 78.64,
+              "top1_agree_numeric_pct": 82.96,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 74.79,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.3892,
+              "nll": 2.1479,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 42.34,
+              "top1_agree_all_pct": 79.04,
+              "top1_agree_numeric_pct": 81.17,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 73.93,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.363,
+              "nll": 2.1121,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 48.01,
+              "top1_agree_all_pct": 79.87,
+              "top1_agree_numeric_pct": 79.82,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 71.37,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.3704,
+              "nll": 2.1222,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 46.41,
+              "top1_agree_all_pct": 79.04,
+              "top1_agree_numeric_pct": 80.72,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 72.22,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.3809,
+              "nll": 2.1372,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 44.03,
+              "top1_agree_all_pct": 79.38,
+              "top1_agree_numeric_pct": 82.06,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 71.79,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.3682,
+              "nll": 2.1304,
+              "teacher_nll": 1.7851,
+              "no_prefix_nll": 2.4142,
+              "prefix_benefit_retained_pct": 45.11,
+              "top1_agree_all_pct": 79.28,
+              "top1_agree_numeric_pct": 84.75,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 72.65,
+              "counts": {
+                "total": 2032,
+                "numeric": 223,
+                "negation": 7,
+                "identifier": 234
+              }
+            }
+          }
+        },
+        "val_code": {
+          "elapsed_sec": 25.0,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.6125,
+              "nll": 1.2031,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 80.81,
+              "top1_agree_numeric_pct": 80.0,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 74.62,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.3108,
+              "nll": 0.9219,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 47.89,
+              "top1_agree_all_pct": 87.06,
+              "top1_agree_numeric_pct": 88.57,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 82.89,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.3002,
+              "nll": 0.9055,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 50.68,
+              "top1_agree_all_pct": 86.61,
+              "top1_agree_numeric_pct": 91.43,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 82.52,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.35,
+              "nll": 0.942,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 44.47,
+              "top1_agree_all_pct": 85.19,
+              "top1_agree_numeric_pct": 80.0,
+              "top1_agree_negation_pct": 72.73,
+              "top1_agree_identifier_pct": 81.95,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.4173,
+              "nll": 1.0134,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 32.31,
+              "top1_agree_all_pct": 84.84,
+              "top1_agree_numeric_pct": 80.0,
+              "top1_agree_negation_pct": 81.82,
+              "top1_agree_identifier_pct": 80.64,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.3559,
+              "nll": 0.9655,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 40.45,
+              "top1_agree_all_pct": 85.48,
+              "top1_agree_numeric_pct": 97.14,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 82.52,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.3118,
+              "nll": 0.9031,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 51.08,
+              "top1_agree_all_pct": 86.37,
+              "top1_agree_numeric_pct": 88.57,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 84.59,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.2859,
+              "nll": 0.8806,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 54.92,
+              "top1_agree_all_pct": 87.5,
+              "top1_agree_numeric_pct": 94.29,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 85.9,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.2931,
+              "nll": 0.8868,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 53.85,
+              "top1_agree_all_pct": 87.16,
+              "top1_agree_numeric_pct": 94.29,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 84.21,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.3077,
+              "nll": 0.9009,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 51.47,
+              "top1_agree_all_pct": 86.32,
+              "top1_agree_numeric_pct": 94.29,
+              "top1_agree_negation_pct": 100.0,
+              "top1_agree_identifier_pct": 83.46,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2892,
+              "nll": 0.8862,
+              "teacher_nll": 0.6158,
+              "no_prefix_nll": 1.2031,
+              "prefix_benefit_retained_pct": 53.96,
+              "top1_agree_all_pct": 86.22,
+              "top1_agree_numeric_pct": 94.29,
+              "top1_agree_negation_pct": 90.91,
+              "top1_agree_identifier_pct": 83.27,
+              "counts": {
+                "total": 2032,
+                "numeric": 35,
+                "negation": 11,
+                "identifier": 532
+              }
+            }
+          }
+        },
+        "val_mixed_switch": {
+          "elapsed_sec": 24.98,
+          "arms": {
+            "0_no_prefix": {
+              "kl_nats": 0.4233,
+              "nll": 2.3592,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 0.0,
+              "top1_agree_all_pct": 80.22,
+              "top1_agree_numeric_pct": 85.56,
+              "top1_agree_negation_pct": 28.57,
+              "top1_agree_identifier_pct": 70.66,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "1_streaming_sink_recency_8x": {
+              "kl_nats": 0.131,
+              "nll": 2.1295,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 73.56,
+              "top1_agree_all_pct": 86.86,
+              "top1_agree_numeric_pct": 83.33,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 82.33,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "2_norm_heavy_hitter_8x": {
+              "kl_nats": 0.2041,
+              "nll": 2.1836,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 56.23,
+              "top1_agree_all_pct": 86.17,
+              "top1_agree_numeric_pct": 85.56,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 79.18,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "3_token_surprisal_evict_8x": {
+              "kl_nats": 0.329,
+              "nll": 2.311,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 15.44,
+              "top1_agree_all_pct": 81.35,
+              "top1_agree_numeric_pct": 92.22,
+              "top1_agree_negation_pct": 42.86,
+              "top1_agree_identifier_pct": 75.08,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "4_chunkkv_fixed_span_8x": {
+              "kl_nats": 0.3378,
+              "nll": 2.3024,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 18.17,
+              "top1_agree_all_pct": 81.79,
+              "top1_agree_numeric_pct": 86.67,
+              "top1_agree_negation_pct": 42.86,
+              "top1_agree_identifier_pct": 72.24,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "5_stage0b_v1_direct32_8x": {
+              "kl_nats": 0.2557,
+              "nll": 2.2259,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 42.68,
+              "top1_agree_all_pct": 82.68,
+              "top1_agree_numeric_pct": 85.56,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 75.08,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "6_lasp_kv_nologmass_8x": {
+              "kl_nats": 0.2168,
+              "nll": 2.1642,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 62.45,
+              "top1_agree_all_pct": 83.71,
+              "top1_agree_numeric_pct": 82.22,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 76.03,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "7_lasp_kv_direct32_8x": {
+              "kl_nats": 0.1857,
+              "nll": 2.1696,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 60.69,
+              "top1_agree_all_pct": 85.63,
+              "top1_agree_numeric_pct": 86.67,
+              "top1_agree_negation_pct": 71.43,
+              "top1_agree_identifier_pct": 76.03,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "8_lasp_kv_wave32_8x": {
+              "kl_nats": 0.192,
+              "nll": 2.1763,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 58.56,
+              "top1_agree_all_pct": 85.58,
+              "top1_agree_numeric_pct": 87.78,
+              "top1_agree_negation_pct": 85.71,
+              "top1_agree_identifier_pct": 76.34,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "9_lasp_hybrid24_peakgated_8x": {
+              "kl_nats": 0.214,
+              "nll": 2.1791,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 57.67,
+              "top1_agree_all_pct": 83.96,
+              "top1_agree_numeric_pct": 85.56,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 75.71,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            },
+            "10_lasp_hybrid28_peakgated_8x": {
+              "kl_nats": 0.2205,
+              "nll": 2.1734,
+              "teacher_nll": 2.0469,
+              "no_prefix_nll": 2.3592,
+              "prefix_benefit_retained_pct": 59.5,
+              "top1_agree_all_pct": 83.66,
+              "top1_agree_numeric_pct": 84.44,
+              "top1_agree_negation_pct": 57.14,
+              "top1_agree_identifier_pct": 74.76,
+              "counts": {
+                "total": 2032,
+                "numeric": 90,
+                "negation": 7,
+                "identifier": 317
+              }
+            }
+          }
+        }
+      },
+      "multilingual_needles": {
+        "full_teacher_1x": {
+          "answer_kl_nats": 0.0,
+          "overall_acc_pct": 94.17,
+          "teacher_agree_pct": 100.0,
+          "numeric_acc_pct": 100.0,
+          "negation_acc_pct": 80.0,
+          "identifier_acc_pct": 95.83,
+          "multilingual_fact_acc_pct": 100.0
+        },
+        "0_no_prefix": {
+          "answer_kl_nats": 2.5904,
+          "overall_acc_pct": 27.08,
+          "teacher_agree_pct": 32.08,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 0.0,
+          "identifier_acc_pct": 25.0,
+          "multilingual_fact_acc_pct": 57.67
+        },
+        "1_streaming_sink_recency_8x": {
+          "answer_kl_nats": 2.583,
+          "overall_acc_pct": 27.08,
+          "teacher_agree_pct": 32.08,
+          "numeric_acc_pct": 25.56,
+          "negation_acc_pct": 0.0,
+          "identifier_acc_pct": 25.0,
+          "multilingual_fact_acc_pct": 57.67
+        },
+        "2_norm_heavy_hitter_8x": {
+          "answer_kl_nats": 2.2338,
+          "overall_acc_pct": 34.75,
+          "teacher_agree_pct": 34.75,
+          "numeric_acc_pct": 22.78,
+          "negation_acc_pct": 20.0,
+          "identifier_acc_pct": 25.0,
+          "multilingual_fact_acc_pct": 71.67
+        },
+        "3_token_surprisal_evict_8x": {
+          "answer_kl_nats": 0.9434,
+          "overall_acc_pct": 61.33,
+          "teacher_agree_pct": 62.17,
+          "numeric_acc_pct": 35.56,
+          "negation_acc_pct": 60.0,
+          "identifier_acc_pct": 70.83,
+          "multilingual_fact_acc_pct": 86.0
+        },
+        "4_chunkkv_fixed_span_8x": {
+          "answer_kl_nats": 1.8362,
+          "overall_acc_pct": 43.67,
+          "teacher_agree_pct": 49.5,
+          "numeric_acc_pct": 48.89,
+          "negation_acc_pct": 0.0,
+          "identifier_acc_pct": 41.67,
+          "multilingual_fact_acc_pct": 82.67
+        },
+        "5_stage0b_v1_direct32_8x": {
+          "answer_kl_nats": 0.8049,
+          "overall_acc_pct": 68.33,
+          "teacher_agree_pct": 73.33,
+          "numeric_acc_pct": 97.22,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 54.17,
+          "multilingual_fact_acc_pct": 73.33
+        },
+        "6_lasp_kv_nologmass_8x": {
+          "answer_kl_nats": 0.9884,
+          "overall_acc_pct": 61.33,
+          "teacher_agree_pct": 66.33,
+          "numeric_acc_pct": 68.89,
+          "negation_acc_pct": 60.0,
+          "identifier_acc_pct": 50.0,
+          "multilingual_fact_acc_pct": 62.67
+        },
+        "7_lasp_kv_direct32_8x": {
+          "answer_kl_nats": 1.0017,
+          "overall_acc_pct": 54.08,
+          "teacher_agree_pct": 59.92,
+          "numeric_acc_pct": 65.56,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 45.83,
+          "multilingual_fact_acc_pct": 61.0
+        },
+        "8_lasp_kv_wave32_8x": {
+          "answer_kl_nats": 1.2776,
+          "overall_acc_pct": 49.08,
+          "teacher_agree_pct": 54.92,
+          "numeric_acc_pct": 61.39,
+          "negation_acc_pct": 40.0,
+          "identifier_acc_pct": 33.33,
+          "multilingual_fact_acc_pct": 56.0
+        },
+        "9_lasp_hybrid24_peakgated_8x": {
+          "answer_kl_nats": 0.5158,
+          "overall_acc_pct": 76.33,
+          "teacher_agree_pct": 82.17,
+          "numeric_acc_pct": 92.5,
+          "negation_acc_pct": 60.0,
+          "identifier_acc_pct": 75.0,
+          "multilingual_fact_acc_pct": 74.33
+        },
+        "10_lasp_hybrid28_peakgated_8x": {
+          "answer_kl_nats": 0.4937,
+          "overall_acc_pct": 76.75,
+          "teacher_agree_pct": 82.58,
+          "numeric_acc_pct": 92.5,
+          "negation_acc_pct": 60.0,
+          "identifier_acc_pct": 79.17,
+          "multilingual_fact_acc_pct": 72.67
+        }
+      }
+    }
+  }
+}

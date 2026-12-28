@@ -1,0 +1,158 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abaskohi et~al.(2026)Abaskohi, Carenini, West, and
+  He]{abaskohi2026sekv}
+Amirhossein Abaskohi, Giuseppe Carenini, Peter West, and Yuhang He.
+\newblock {SeKV}: Resolution-adaptive {KV} cache with hierarchical semantic
+  memory for long-context {LLM} inference.
+\newblock \emph{arXiv preprint arXiv:2606.31145}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.31145}.
+
+\bibitem[Abtahizadeh et~al.(2026)Abtahizadeh, Aghamelu, Ahmed, Angeles~Acuna,
+  Audran-Reiss, Avrahamy, et~al.]{abtahizadeh2026museglimmer}
+Arash~Ebrahim Abtahizadeh, Muna Aghamelu, Adil Ahmed, Juan~C. Angeles~Acuna,
+  Alexis Audran-Reiss, Asaf Avrahamy, et~al.
+\newblock {Muse Glimmer 30B}: An on-device agentic model.
+\newblock \emph{arXiv preprint arXiv:2610.24628}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.24628}.
+
+\bibitem[{DeepSeek-AI} et~al.(2024){DeepSeek-AI}, Liu, Feng, Wang, Wang, Liu,
+  Zhao, Dengr, Ruan, Dai, et~al.]{deepseekv2_2024}
+{DeepSeek-AI}, Aixin Liu, Bei Feng, Bin Wang, Bingxuan Wang, Bo~Liu, Chenggang
+  Zhao, Chengqi Dengr, Chong Ruan, Damai Dai, et~al.
+\newblock {DeepSeek-V2}: A strong, economical, and efficient mixture-of-experts
+  language model.
+\newblock \emph{arXiv preprint arXiv:2405.04434}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.04434}.
+
+\bibitem[Dey et~al.(2026)Dey, Tenneti, Mishra, Niranjan, and
+  Datar]{dey2026wavelet}
+Soumyadeep Dey, Srikanth Tenneti, Bamdev Mishra, Shobhit Niranjan, and Mayur
+  Datar.
+\newblock Do soft prompts have useful wavelet structure? negative evidence in a
+  controlled setup.
+\newblock In \emph{Proceedings of the Seventh Workshop on Insights from
+  Negative Results in NLP (Insights 2026)}. Association for Computational
+  Linguistics, October 2026.
+\newblock URL \url{https://aclanthology.org/}.
+
+\bibitem[Karimi(2026)]{karimi2026flashresident}
+Touraj Karimi.
+\newblock Flash-resident by design: Co-designing mixture-of-experts
+  architectures, working-set objectives, and zero-copy {Direct-I/O} streaming
+  across {139M--15.7B} scales, December 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.25641515}.
+
+\bibitem[Krishnan and Schulz(2026)]{krishnan2026tensor}
+Rahul Krishnan and Volker Schulz.
+\newblock Tensor decomposition of transformer key-value caches: Spectral
+  structure and format comparison.
+\newblock \emph{arXiv preprint arXiv:2609.28029}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.28029}.
+
+\bibitem[Kuratov et~al.(2025)Kuratov, Arkhipov, Bulatov, and
+  Burtsev]{kuratov2025cramming}
+Yuri Kuratov, Mikhail Arkhipov, Aydar Bulatov, and Mikhail Burtsev.
+\newblock Cramming 1568 tokens into a single vector and back again: Exploring
+  the limits of embedding space capacity.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (ACL 2025)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.13063}.
+\newblock arXiv:2502.13063.
+
+\bibitem[Li et~al.(2026)Li, Yang, Jiang, Gao, and Jiang]{li2026duontk}
+Xiaoyu Li, Chiwun Yang, Penghao Jiang, Zheng Gao, and Jiaojiao Jiang.
+\newblock Beyond the smoothness-recall paradox: Dual-regime composable {NTK}
+  memory for long-context transformers.
+\newblock \emph{arXiv preprint arXiv:2612.37426}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.37426}.
+
+\bibitem[Liu et~al.(2026)Liu, Khandelwal, Subramanian, Jouault, Rastogi,
+  Sad{\'e}, et~al.]{liu2026ministral3}
+Alexander~H. Liu, Kartik Khandelwal, Sandeep Subramanian, Victor Jouault,
+  Abhinav Rastogi, Adrien Sad{\'e}, et~al.
+\newblock Ministral 3.
+\newblock \emph{arXiv preprint arXiv:2601.08584}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.08584}.
+
+\bibitem[Liu et~al.(2025{\natexlab{a}})Liu, Tang, Dong, Li, Liu, Li, Hu, and
+  Chu]{liu2025chunkkv}
+Xiang Liu, Zhenheng Tang, Peijie Dong, Zeyu Li, Yue Liu, Bo~Li, Xuming Hu, and
+  Xiaowen Chu.
+\newblock {ChunkKV}: Semantic-preserving {KV} cache compression for efficient
+  long-context {LLM} inference.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS
+  2025)}, 2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2502.00299}.
+\newblock arXiv:2502.00299.
+
+\bibitem[Liu et~al.(2025{\natexlab{b}})Liu, He, Wang, Li, Song, Liu, Li, Liu,
+  Huang, Guo, et~al.]{liu2025fourierattention}
+Xiaoran Liu, Siyang He, Qiqi Wang, Ruixiao Li, Yuerong Song, Zhigeng Liu,
+  Linlin Li, Qun Liu, Zengfeng Huang, Qipeng Guo, et~al.
+\newblock Beyond homogeneous attention: Memory-efficient {LLMs} via
+  {Fourier}-approximated {KV} cache.
+\newblock \emph{arXiv preprint arXiv:2506.11886}, 2025{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2506.11886}.
+
+\bibitem[Ma et~al.(2025)Ma, Lyu, Jiang, Zou, Ren, Cui, and
+  Tao]{ma2025fouriercompress}
+Jian Ma, Xinchen Lyu, Jun Jiang, Longhao Zou, Chenshan Ren, Qimei Cui, and
+  Xiaofeng Tao.
+\newblock {FourierCompress}: Layer-aware spectral activation compression for
+  efficient and accurate collaborative {LLM} inference.
+\newblock \emph{arXiv preprint arXiv:2510.16418}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.16418}.
+
+\bibitem[Muennighoff et~al.(2024)Muennighoff, Soldaini, Groeneveld, Lo,
+  Morrison, Min, Shi, Walsh, Tafjord, Lambert, et~al.]{muennighoff2024olmoe}
+Niklas Muennighoff, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Jacob Morrison,
+  Sewon Min, Weijia Shi, Pete Walsh, Oyvind Tafjord, Nathan Lambert, et~al.
+\newblock {OLMoE}: Open mixture-of-experts language models.
+\newblock \emph{arXiv preprint arXiv:2409.02060}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.02060}.
+
+\bibitem[Ni et~al.(2026)Ni, Zhang, Wang, Jing, Hao, Chen, Duan, Chen, Wang,
+  Blankevoort, et~al.]{ni2026nvfp4mla}
+Chao Ni, Qi~Zhang, Xiao Wang, Zongfei Jing, Mingyang Hao, Binghan Chen, Kefeng
+  Duan, Yu-Jung Chen, Mengdi Wang, Tijmen Blankevoort, et~al.
+\newblock {NVFP4-MLA}: Unified {FP4} {KV}-cache storage and attention
+  computation for multi-head latent attention.
+\newblock \emph{arXiv preprint arXiv:2611.18972}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.18972}.
+
+\bibitem[Su et~al.(2026)Su, Sun, Tan, Zhang, Hu, Xie, Cai, and
+  Wong]{su2026quantmla}
+Zunhai Su, Yuxuan Sun, Jianchao Tan, Tao Zhang, Ruihan Hu, Yuchen Xie, Xunliang
+  Cai, and Ngai Wong.
+\newblock {QuantMLA}: Function-aligned dual-path quantization for low-bit {MLA}
+  {KV} caching.
+\newblock \emph{arXiv preprint arXiv:2609.36760}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.36760}.
+
+\bibitem[Xiao et~al.(2024)Xiao, Tian, Chen, Han, and
+  Lewis]{xiao2024streamingllm}
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis.
+\newblock Efficient streaming language models with attention sinks.
+\newblock In \emph{International Conference on Learning Representations (ICLR
+  2024)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2309.17453}.
+\newblock arXiv:2309.17453.
+
+\bibitem[Zhang et~al.(2023)Zhang, Sheng, Zhou, Chen, Zheng, Cai, Song, Tian,
+  R{\'e}, Barrett, et~al.]{zhang2023h2o}
+Zhenyu Zhang, Ying Sheng, Tianyi Zhou, Tianlong Chen, Lianmin Zheng, Ruisi Cai,
+  Zhao Song, Yuandong Tian, Christopher R{\'e}, Clark Barrett, et~al.
+\newblock H$_2$o: Heavy-hitter oracle for efficient generative inference of
+  large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS
+  2023)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.14048}.
+\newblock arXiv:2306.14048.
+
+\end{thebibliography}

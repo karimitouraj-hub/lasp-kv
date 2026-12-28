@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+models/
+paper/arxiv_submission/*.aux
+paper/arxiv_submission/*.log
+paper/arxiv_submission/*.blg
+paper/arxiv_submission/*.out
