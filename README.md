@@ -1,10 +1,12 @@
 # From Front-Door Failure to Shared-Latent Memory (`LaSP-KV`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25703382.svg)](https://doi.org/10.5281/zenodo.25703382)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **Falsifying Wave-Packet Prompt Compression and Resolving the Single-Digit Surprisal Paradox in Zero-Training KV/MLA Caching**
 
 **Author:** Touraj Karimi (Independent Researcher · `karimitouraj@gmail.com` · ORCID: [`0009-0000-1745-7857`](https://orcid.org/0009-0000-1745-7857))  
+**DOI:** [`10.5281/zenodo.25703382`](https://doi.org/10.5281/zenodo.25703382) (`https://zenodo.org/records/25703382`)  
 **License:** Apache-2.0 (`LICENSE`)  
 **Preprint Manuscript:** [`paper/arxiv_submission/main.pdf`](paper/arxiv_submission/main.pdf)  
 **Companion Paper #1 (`ssd_moe`):** [`10.5281/zenodo.25641515`](https://doi.org/10.5281/zenodo.25641515) ([`karimitouraj-hub/ssd-moe`](https://github.com/karimitouraj-hub/ssd-moe))
@@ -83,10 +85,12 @@ python scripts/verify_bibtex.py
 
 ```bibtex
 @misc{karimi2026laspkv,
-  title  = {From Front-Door Failure to Shared-Latent Memory: Falsifying Wave-Packet Prompt Compression and Resolving the Single-Digit Surprisal Paradox in Zero-Training {KV/MLA} Caching},
-  author = {Karimi, Touraj},
-  year   = {2026},
-  month  = dec,
-  url    = {https://github.com/karimitouraj-hub/lasp-kv}
+  title     = {From Front-Door Failure to Shared-Latent Memory: Falsifying Wave-Packet Prompt Compression and Resolving the Single-Digit Surprisal Paradox in Zero-Training {KV/MLA} Caching},
+  author    = {Karimi, Touraj},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25703382},
+  url       = {https://doi.org/10.5281/zenodo.25703382}
 }
 ```
