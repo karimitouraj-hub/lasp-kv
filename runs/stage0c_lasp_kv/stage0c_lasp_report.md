@@ -1,6 +1,6 @@
 # Stage 0C — Zero-Training `LaSP-KV` (`6B-v2`) `8.0x` Benchmark Across `OLMoE-7B`, `Ministral-3-3B` (`Mistral 3 GQA + Tekken`), & `DeepSeek-V2-16B` (`Shared MLA`)
 
-- **Total Wall-Clock Time across All 3 Model Families:** `298.1s` (`$0.00` cloud spend, `0` training steps, strictly read-only on `ssd_moe` & `D:\models`)
+- **Total Wall-Clock Time across All 3 Model Families:** `298.1s` (`0` training steps, frozen BF16 checkpoints)
 - **Strict `8.000x` Compression:** `256` prefix tokens $\to$ **`32` physical GPU KV/MLA slots (`7_lasp_kv_direct32_8x`)** or **`32` stored Anchor+Wave vectors (`8_lasp_kv_wave32_8x`)**
 - **Core Innovations Tested:** (1) Language-Universal BPE Word-Atom Locally-Demeaned Free Causal-Surprisal + Novelty Span Anchoring, (2) Post-RMSNorm (`MLA`) Pre-RoPE Partitioned Log-Sum-Exp (`+ln m_r`) Carriers inside a single shared KV/MLA stream.
 

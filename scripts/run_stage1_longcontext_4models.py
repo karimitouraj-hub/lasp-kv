@@ -5,7 +5,7 @@ Evaluates across FOUR distinct modern attention, KV-sharing, and tokenizer archi
   2. Ministral-3-3B-Instruct  (3.4B,  26L, 32:8 GQA + Llama-4 Scale,         131k Tekken)
   3. DeepSeek-V2-Lite         (15.7B, 27L, 16:1 Shared 512-D MLA + YaRN,     100k BPE)
   4. Muse-Glimmer-1.5-30B     (30B+,  52L, 32:2 Extreme 16:1 GQA + 3:1 SW/NoPE, 202k BPE)
-     Streamed layer-by-layer in exact unquantized BF16 directly from D:\\models safetensors
+     Streamed layer-by-layer in exact unquantized BF16 directly from local safetensors
      (< 6.5 GB peak GPU VRAM, zero quantization, zero accelerate/modelopt dependency).
 
 Benchmark Suites:
@@ -15,8 +15,6 @@ Benchmark Suites:
              (val_prose, val_math, val_code, val_mixed_switch) at 4x/8x/16x (KL, dPPL, top-1 agree).
   - Suite 3: Physical GPU KV/MLA Cache Memory (MiB) & Batched Decode Attention Latency (4K/8K/16K,
              batch=1/8/32) + one-time prefill compression overhead (ms).
-
-Strictly read-only on C:\\Users\\karim\\ssd_moe and D:\\models. Zero cloud spend ($0.00).
 """
 
 from __future__ import annotations
@@ -25,6 +23,7 @@ import argparse
 import gc
 import json
 import math
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,14 +41,15 @@ from transformers.models.ministral3.modeling_ministral3 import (
     get_llama_4_attn_scale,
 )
 
-SSD_MOE_ROOT = Path(r"C:\Users\karim\ssd_moe")
+SPHEREWAVE_ROOT = Path(__file__).resolve().parents[1]
+SSD_MOE_ROOT = Path(os.environ.get("SSD_MOE_ROOT", str(SPHEREWAVE_ROOT.parent / "ssd_moe")))
+MODELS_DIR = Path(os.environ.get("SPHEREWAVE_MODELS_DIR", str(SPHEREWAVE_ROOT / "models")))
 sys.path.insert(0, str(SSD_MOE_ROOT))
 
 from ssd_moe.data import VAL_SPLITS, PackedSplit
 from ssd_moe.deepseek import DeepSeekTransformer, _grouped, _rotate_half, load_pretrained_deepseek
 from ssd_moe.olmoe import OLMoEAttention, OLMoETransformer, load_pretrained_olmoe
 
-SPHEREWAVE_ROOT = Path(r"C:\Users\karim\spherewave")
 sys.path.insert(0, str(SPHEREWAVE_ROOT / "scripts"))
 from run_stage0_physics import classify_vocab_tokens
 from run_stage0c_lasp_kv import (
@@ -63,8 +63,8 @@ from run_stage0c_lasp_kv import (
 )
 
 OUT_DIR = SPHEREWAVE_ROOT / "runs" / "stage1_longcontext"
-MINISTRAL3_DIR = Path(r"D:\models\Ministral-3-3B-Instruct-2512-BF16")
-MUSE_DIR = Path(r"D:\models\Muse-Glimmer-1.5-30B")
+MINISTRAL3_DIR = MODELS_DIR / "Ministral-3-3B-Instruct-2512-BF16"
+MUSE_DIR = MODELS_DIR / "Muse-Glimmer-1.5-30B"
 
 RATIOS = (4, 8, 16)
 DEPTHS = (0.10, 0.30, 0.50, 0.70, 0.90)

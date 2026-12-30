@@ -1,4 +1,4 @@
-"""Live BibTeX Verification Script for Paper #2.
+"""Live BibTeX Verification Script for the LaSP-KV manuscript.
 
 Queries official arXiv (export.arxiv.org/api/query), Crossref (api.crossref.org/works),
 and Zenodo (zenodo.org/api/records) APIs to verify title, authors, year, venue, and DOI.
@@ -16,9 +16,9 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-OUT_PATH = Path(r"C:\Users\karim\spherewave\runs\bibtex_verification.json")
+OUT_PATH = Path(__file__).resolve().parents[1] / "runs" / "bibtex_verification.json"
 
-HEADERS = {"User-Agent": "SphereWavePaper2Verify/1.0 (mailto:karimitouraj@gmail.com)"}
+HEADERS = {"User-Agent": "LaSPKVBibVerify/1.0 (mailto:karimitouraj@gmail.com)"}
 
 ARXIV_IDS = {
     "liu2025fourierattention": ("2506.11886", "FourierAttention"),

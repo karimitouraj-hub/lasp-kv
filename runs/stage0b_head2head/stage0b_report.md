@@ -1,6 +1,6 @@
-# Stage 0B — `8.0x` Head-to-Head Report: Angle 6A (`EntropyMux`) vs. Angle 6B (`AttnKV-Wave`)
+# Stage 0B — `8.0x` Out-of-Sample Comparison Report: Group 6A (`EntropyMux`) vs. Group 6B (`AttnKV-Wave`)
 
-- **Total Wall-Clock Time:** `1447.6s` (`$0.00` cloud spend, strictly read-only on `ssd_moe`)
+- **Total Wall-Clock Time:** `1447.6s` (frozen BF16 checkpoints)
 - **Strict `8.000x` Budget:** `256` prefix tokens $\to$ strictly **`32` active Layer-0 slots (`6A`)** or **`32` stored KV/MLA vectors per layer (`6B`)**
 - **Zero Continuation Leakage:** Compressors process *only* the `256`-token prefix; evaluated strictly out-of-sample on unseen `128`-token continuations across `4` domains + `20` multilingual & exact-literal needle probes (`English`, `Persian`, `Arabic`, `Chinese`, `Spanish`, `Code`).
 

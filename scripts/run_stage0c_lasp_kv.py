@@ -5,8 +5,7 @@ Evaluates across THREE distinct modern attention & tokenizer families at strict 
   2. Ministral-3-3B-Instruct-2512-BF16 (Mistral 3 Dense 32:8 GQA + Llama-4 Scaling + Tekken 131k Multilingual BPE)
   3. DeepSeek-V2-Lite (15.7B, 1-Stream Shared 512-D MLA + Decoupled 64-D YaRN RoPE MoE, 100k BPE)
 
-Strictly read-only on C:\\Users\\karim\\ssd_moe and D:\\models. Zero cloud spend ($0.00). Zero neural training.
-Uses O(1) streaming batch metric accumulation (<0.6 GB RAM overhead even on V=131,072 vocabularies).
+Zero neural training. Uses O(1) streaming batch metric accumulation (<0.6 GB RAM overhead even on V=131,072 vocabularies).
 """
 
 from __future__ import annotations
@@ -15,6 +14,7 @@ import argparse
 import gc
 import json
 import math
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,14 +31,15 @@ from transformers.models.ministral3.modeling_ministral3 import (
     get_llama_4_attn_scale,
 )
 
-SSD_MOE_ROOT = Path(r"C:\Users\karim\ssd_moe")
+SPHEREWAVE_ROOT = Path(__file__).resolve().parents[1]
+SSD_MOE_ROOT = Path(os.environ.get("SSD_MOE_ROOT", str(SPHEREWAVE_ROOT.parent / "ssd_moe")))
+MODELS_DIR = Path(os.environ.get("SPHEREWAVE_MODELS_DIR", str(SPHEREWAVE_ROOT / "models")))
 sys.path.insert(0, str(SSD_MOE_ROOT))
 
 from ssd_moe.data import VAL_SPLITS, PackedSplit
 from ssd_moe.deepseek import DeepSeekTransformer, _grouped, _rotate_half, load_pretrained_deepseek
 from ssd_moe.olmoe import OLMoEAttention, OLMoETransformer, load_pretrained_olmoe
 
-SPHEREWAVE_ROOT = Path(r"C:\Users\karim\spherewave")
 sys.path.insert(0, str(SPHEREWAVE_ROOT / "scripts"))
 from run_stage0_physics import classify_vocab_tokens
 from run_stage0b_head2head import (
@@ -49,7 +50,7 @@ from run_stage0b_head2head import (
 )
 
 OUT_DIR = SPHEREWAVE_ROOT / "runs" / "stage0c_lasp_kv"
-MINISTRAL3_DIR = Path(r"D:\models\Ministral-3-3B-Instruct-2512-BF16")
+MINISTRAL3_DIR = MODELS_DIR / "Ministral-3-3B-Instruct-2512-BF16"
 
 MULTILINGUAL_NEGATIONS = frozenset({
     "not", "no", "never", "none", "null", "nil", "false", "nan",
@@ -1553,7 +1554,7 @@ def format_stage0c_markdown(results: dict[str, dict], total_sec: float) -> str:
     lines = [
         "# Stage 0C — Zero-Training `LaSP-KV` (`6B-v2`) `8.0x` Benchmark Across `OLMoE-7B`, `Ministral-3-3B` (`Mistral 3 GQA + Tekken`), & `DeepSeek-V2-16B` (`Shared MLA`)",
         "",
-        f"- **Total Wall-Clock Time across All 3 Model Families:** `{total_sec:.1f}s` (`$0.00` cloud spend, `0` training steps, strictly read-only on `ssd_moe` & `D:\\models`)",
+        f"- **Total Wall-Clock Time across All 3 Model Families:** `{total_sec:.1f}s` (`0` training steps, frozen BF16 checkpoints)",
         "- **Strict `8.000x` Compression:** `256` prefix tokens $\\to$ **`32` physical GPU KV/MLA slots (`7_lasp_kv_direct32_8x`)** or **`32` stored Anchor+Wave vectors (`8_lasp_kv_wave32_8x`)**",
         "- **Core Innovations Tested:** (1) Language-Universal BPE Word-Atom Locally-Demeaned Free Causal-Surprisal + Novelty Span Anchoring, (2) Post-RMSNorm (`MLA`) Pre-RoPE Partitioned Log-Sum-Exp (`+ln m_r`) Carriers inside a single shared KV/MLA stream.",
         "",

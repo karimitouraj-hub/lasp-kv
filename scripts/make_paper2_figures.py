@@ -1,6 +1,6 @@
-"""Generate all 5 camera-ready vector PDF figures for Paper #2.
+"""Generate all 5 vector PDF figures for the LaSP-KV manuscript.
 
-Outputs directly into C:\\Users\\karim\\spherewave\\paper\\arxiv_submission\\:
+Outputs directly into paper/arxiv_submission/:
   - fig1_residual_vs_attn_spectrum.pdf    (from runs/stage0_physics/stage0_physics_report.json)
   - fig2_digit_paradox_and_dtheta.pdf     (from stage0_physics + stage0c_lasp_report.json)
   - fig3_headshared_peakgate_diagram.pdf  (vector architectural diagram of LaSP-KV)
@@ -43,7 +43,7 @@ plt.rcParams.update({
     "grid.linewidth": 0.6,
 })
 
-ROOT = Path(r"C:\Users\karim\spherewave")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "arxiv_submission"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -161,7 +161,7 @@ def make_fig2() -> None:
     arms = [
         ("4_chunkkv_fixed_span_8x", "ChunkKV (Surp)", C_SLATE),
         ("3_token_surprisal_evict_8x", "SeKV (Tok-Surp)", "#94A3B8"),
-        ("7_lasp_kv_direct32_8x", "LaSP (No Tier-1)", C_ORANGE),
+        ("7_lasp_kv_direct32_8x", "LaSP-KV (No Tier-1)", C_ORANGE),
         ("9_lasp_hybrid24_peakgated_8x", "LaSP-KV (Ours)", C_TEAL),
     ]
     x2 = np.arange(len(models))

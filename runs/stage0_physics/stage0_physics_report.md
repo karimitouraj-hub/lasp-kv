@@ -1,15 +1,15 @@
-# Stage 0 — Zero-Training Physics Diagnostic Report (`Kill-or-Crown`)
+# Stage 0 — Zero-Training Spectral & Angular-Velocity Diagnostic Report
 
-- **Execution Wall-Clock Time:** `111.0s` (`$0.00` cloud spend, `0` training steps, strictly read-only on `ssd_moe`)
+- **Execution Wall-Clock Time:** `111.0s` (`0` training steps, frozen BF16 checkpoints)
 - **Window Geometry:** `W = 64` tokens, exact Parseval orthonormal 1D `RFFT` (`8 / 64 = 12.500%` real Fourier DOFs: `F[0]`, `Re/Im(F[1..3])`, `Re(F[4])`) + `3`-level Haar `DWT` (`8 / 64 = 12.500%` scaling DOFs)
 - **Isotropic White-Noise Baselines:** `12.500%` total energy (`1.563%` DC `k=0`, `11.111%` AC oscillatory `7 / 63` modes)
 
-## 1. Pre-Registered Stage-0 Gate Summary
+## 1. Pre-Registered Stage-0 Criterion Summary
 
-| Model (`Frozen BF16`) | Layer-0 `RFFT 12.5%` (`Gate < 35%`) | Layer-0 `Haar DWT 12.5%` | Best Shallow (`L1..L4`) `RFFT 12.5%` (`Gate >= 65%–70%`) | Best Shallow `AC-Only (7/63)` *(vs `11.1%` noise)* | Best Shallow `Centered-Sphere 12.5%` | `Δθ_t` vs Surprisal `Spearman ρ` | High-Surp Literal `ROC-AUC` / `Lift@12.5%` | Pre-Registered Verdict |
+| Model (`Frozen BF16`) | Layer-0 `RFFT 12.5%` (`Criterion < 35%`) | Layer-0 `Haar DWT 12.5%` | Best Shallow (`L1..L4`) `RFFT 12.5%` (`Criterion >= 65%–70%`) | Best Shallow `AC-Only (7/63)` *(vs `11.1%` noise)* | Best Shallow `Centered-Sphere 12.5%` | `Δθ_t` vs Surprisal `Spearman ρ` | High-Surp Literal `ROC-AUC` / `Lift@12.5%` | Pre-Registered Verdict |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| `OLMoE-1B-7B-0924 (6.9B, 16L, QK-Norm RoPE)` | `20.08%` | `20.08%` | `37.68%` (`L1`) | `18.71%` | `35.27%` | `+0.3505` | `0.7038` (`2.50x`) | **HARD KILL** |
-| `DeepSeek-V2-Lite (15.7B, 27L, MLA + YaRN + Shared Experts)` | `24.23%` | `24.16%` | `52.28%` (`L4`) | `18.17%` | `66.39%` | `+0.0916` | `0.7340` (`2.82x`) | **HARD KILL** |
+| `OLMoE-1B-7B-0924 (6.9B, 16L, QK-Norm RoPE)` | `20.08%` | `20.08%` | `37.68%` (`L1`) | `18.71%` | `35.27%` | `+0.3505` | `0.7038` (`2.50x`) | **FAIL (Falsified)** |
+| `DeepSeek-V2-Lite (15.7B, 27L, MLA + YaRN + Shared Experts)` | `24.23%` | `24.16%` | `52.28%` (`L4`) | `18.17%` | `66.39%` | `+0.0916` | `0.7340` (`2.82x`) | **FAIL (Falsified)** |
 
 ---
 
@@ -78,12 +78,12 @@ Disaggregating `exact_literal` into **Numeric Literals** (`0–9`), **Negations*
 
 ---
 
-## 4. Uncurved Pre-Registered Verdict: **STAGE-0 HARD KILL**
+## 4. Pre-Registered Falsification Summary
 
-1. **Gate 1 Confirmed (`Dey et al., ACL 2026` Reproduced):** Raw Layer-0 unit-sphere embeddings concentrate only **`20.08%`** (`OLMoE`) and **`24.23%`** (`DeepSeek`) energy in the bottom `12.5%` `RFFT` modes (`20.08%` / `24.16%` `Haar DWT`), and once static cone offset (`DC k=0`) is separated out, their oscillatory AC energy is **`11.09%`** (`OLMoE`) and **`11.49%`** (`DeepSeek`) — statistically indistinguishable from the theoretical **`11.111%` (`7/63`)** isotropic white-noise floor.
-2. **Gate 2 Failed (`< 65%–70%` Shallow Unit-Sphere Spectral Concentration):**
-   - Across `L1..L4`, unit-sphere trajectories reach at most **`37.68%`** (`OLMoE L1`; `33.78%` at `L2`) and **`52.28%`** (`DeepSeek L4`; `45.72%` at `L2`) — **failing the pre-registered `>= 65%–70%` Stage-0 bar on both architectures across every domain**.
+1. **Criterion 1 Confirmed (`Dey et al., ACL 2026` Reproduced):** Raw Layer-0 unit-sphere embeddings concentrate only **`20.08%`** (`OLMoE`) and **`24.23%`** (`DeepSeek`) energy in the bottom `12.5%` `RFFT` modes (`20.08%` / `24.16%` `Haar DWT`), and once static cone offset (`DC k=0`) is separated out, their oscillatory AC energy is **`11.09%`** (`OLMoE`) and **`11.49%`** (`DeepSeek`) — statistically indistinguishable from the theoretical **`11.111%` (`7/63`)** isotropic white-noise floor.
+2. **Criterion 2 Falsified (`< 65%–70%` Shallow Unit-Sphere Spectral Concentration):**
+   - Across `L1..L4`, unit-sphere trajectories reach at most **`37.68%`** (`OLMoE L1`; `33.78%` at `L2`) and **`52.28%`** (`DeepSeek L4`; `45.72%` at `L2`) — **failing the pre-registered `>= 65%–70%` Stage-0 threshold on both architectures across every domain**.
    - **Physical Cause (Anisotropy vs. True Carrier Wave):** While isolated causal attention deltas ($\Delta_{\text{attn}}^{(\ell)}$) are strongly low-pass (`61.46%` on `OLMoE L1`, `74.59%` on `DeepSeek L1`), the full residual trajectory $h_t^{(\ell)} = e_t + \sum_{j \le \ell} (\Delta_{\text{attn}}^{(j)} + \Delta_{\text{mlp}}^{(j)})$ is dominated by per-token lexical embeddings and pointwise MLP/MoE updates. Stripping out the static `k = 0` narrow-cone mean (`22.5%–41.6%` DC energy) reveals that **true oscillatory wave modes (`AC 7/63`) capture only `12.1%–18.7%` of temporal trajectory variance at `L1..L4`**, leaving **`> 81%` of token-to-token trajectory energy in high frequencies (`k >= 4`)** with `59°–73°` (`1.03–1.27 rad`) jumps per token.
-3. **Gate 3 Sub-Class Failure (`Δθ_t` Anti-Selects Numbers and Negations):** While shallow $\Delta\theta_t$ correlates with overall surprisal (`ρ = +0.3505` on `OLMoE L4`) and selects rare subword identifiers (`AUC = 0.69–0.79`), digit tokens cluster tightly in a low-angle numeric subspace (`ROC-AUC = 0.054–0.409`, `Lift@12.5% = 0.02x–0.19x` at `L2` — **5x to 50x worse than random**) and negations sit smoothly inside the grammatical cone (`ROC-AUC = 0.333–0.508`). An angular-velocity gate would therefore systematically route multi-digit numbers (`8080` vs `8081`) and negations (`not`) *into* the lossy low-pass wave pool rather than bypassing them.
+3. **Criterion 3 Sub-Class Falsification (`Δθ_t` Anti-Selects Numbers and Negations):** While shallow $\Delta\theta_t$ correlates with overall surprisal (`ρ = +0.3505` on `OLMoE L4`) and selects rare subword identifiers (`AUC = 0.69–0.79`), digit tokens cluster tightly in a low-angle numeric subspace (`ROC-AUC = 0.054–0.409`, `Lift@12.5% = 0.02x–0.19x` at `L2` — **5x to 50x worse than random**) and negations sit smoothly inside the grammatical cone (`ROC-AUC = 0.333–0.508`). An angular-velocity gate would therefore systematically route multi-digit numbers (`8080` vs `8081`) and negations (`not`) *into* the lossy low-pass wave pool rather than bypassing them.
 
-Per `BLUEPRINT.md` Section 3 and `AGENTS.md` Rule #3 (`Zero-Curve Technical Integrity`), execution stops cleanly at **Stage 0 (`HARD KILL`)** without moving goalposts or burning Stage-1 training compute on a falsified physical premise.
+Shallow wave-packet prompt compression is therefore falsified at Stage 0 under the pre-registered criteria, motivating in-network Pre-RoPE KV/MLA compression.

@@ -1,6 +1,6 @@
-"""Stage 0 — Zero-Training Physics Diagnostic for SphereWave (Kill-or-Crown).
+"""Stage 0 — Zero-Training Spectral & Angular-Velocity Diagnostic.
 
-Pre-registered tests from BLUEPRINT.md (0 training steps, strictly read-only on ssd_moe):
+Pre-registered tests (0 training steps, frozen BF16 checkpoints):
 1. Reproduce Dey et al. (ACL 2026) at Layer 0:
    Measure 1D RFFT (and 3-level Haar DWT) spectral energy concentration across W = 64
    windows on raw Layer-0 unit-norm embeddings e_t / ||e_t||_2 (confirm flat white-noise
@@ -18,7 +18,7 @@ Pre-registered tests from BLUEPRINT.md (0 training steps, strictly read-only on 
    high-pass wave residual ||u_t - u_hat_t||_2) against true causal LLM token surprisal
    S_t = -log P(x_t | x_{<t}) and exact numeric / identifier / negation literal tokens.
 
-Stage-0 Gate (BLUEPRINT.md):
+Stage-0 Pre-Registered Falsification Criteria:
 - Layer 0 bottom 12.5% energy < 35% (reproducing Dey et al., ACL 2026)
 - Shallow unit-sphere (Layer 1..4) bottom 12.5% spectral energy >= 65%-70%
 - Delta_theta_t isolates high-surprisal tokens & unpredictable exact literals
@@ -31,6 +31,7 @@ import argparse
 import gc
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -42,7 +43,8 @@ from torch import Tensor
 from torch.nn import functional as F
 from tokenizers import Tokenizer
 
-SSD_MOE_ROOT = Path(r"C:\Users\karim\ssd_moe")
+SPHEREWAVE_ROOT = Path(__file__).resolve().parents[1]
+SSD_MOE_ROOT = Path(os.environ.get("SSD_MOE_ROOT", str(SPHEREWAVE_ROOT.parent / "ssd_moe")))
 sys.path.insert(0, str(SSD_MOE_ROOT))
 
 from ssd_moe.data import VAL_SPLITS, PackedSplit
@@ -50,7 +52,6 @@ from ssd_moe.deepseek import DeepSeekTransformer, load_pretrained_deepseek
 from ssd_moe.olmoe import OLMoETransformer, load_pretrained_olmoe
 
 
-SPHEREWAVE_ROOT = Path(r"C:\Users\karim\spherewave")
 OUT_DIR = SPHEREWAVE_ROOT / "runs" / "stage0_physics"
 
 COMMON_FUNCTION_WORDS = frozenset({
@@ -662,8 +663,8 @@ def evaluate_model_stage0(
     }
 
 
-def evaluate_kill_or_crown_gates(results: dict[str, dict]) -> dict:
-    """Evaluate pre-registered BLUEPRINT.md Stage-0 Kill-or-Crown gates with zero curve."""
+def evaluate_stage0_criteria(results: dict[str, dict]) -> dict:
+    """Evaluate pre-registered Stage-0 falsification criteria."""
     verdicts = {}
     for m_key, m_res in results.items():
         p = m_res["pooled"]
@@ -717,19 +718,19 @@ def evaluate_kill_or_crown_gates(results: dict[str, dict]) -> dict:
 
 def format_markdown_report(results: dict[str, dict], verdicts: dict, total_sec: float) -> str:
     lines = [
-        "# Stage 0 — Zero-Training Physics Diagnostic Report (`Kill-or-Crown`)",
+        "# Stage 0 — Zero-Training Spectral & Angular-Velocity Diagnostic Report",
         "",
-        f"- **Execution Wall-Clock Time:** `{total_sec:.1f}s` (`$0.00` cloud spend, `0` training steps, strictly read-only on `ssd_moe`)",
+        f"- **Execution Wall-Clock Time:** `{total_sec:.1f}s` (`0` training steps, frozen BF16 checkpoints)",
         "- **Window Geometry:** `W = 64` tokens, exact Parseval orthonormal 1D `RFFT` (`8 / 64 = 12.500%` real Fourier DOFs: `F[0]`, `Re/Im(F[1..3])`, `Re(F[4])`) + `3`-level Haar `DWT` (`8 / 64 = 12.500%` scaling DOFs)",
         "- **Isotropic White-Noise Baselines:** `12.500%` total energy (`1.563%` DC `k=0`, `11.111%` AC oscillatory `7 / 63` modes)",
         "",
-        "## 1. Pre-Registered Stage-0 Gate Summary",
+        "## 1. Pre-Registered Stage-0 Criterion Summary",
         "",
-        "| Model (`Frozen BF16`) | Layer-0 `RFFT 12.5%` (`Gate < 35%`) | Layer-0 `Haar DWT 12.5%` | Best Shallow (`L1..L4`) `RFFT 12.5%` (`Gate >= 65%–70%`) | Best Shallow `AC-Only (7/63)` *(vs `11.1%` noise)* | Best Shallow `Centered-Sphere 12.5%` | `Δθ_t` vs Surprisal `Spearman ρ` | High-Surp Literal `ROC-AUC` / `Lift@12.5%` | Pre-Registered Verdict |",
+        "| Model (`Frozen BF16`) | Layer-0 `RFFT 12.5%` (`Criterion < 35%`) | Layer-0 `Haar DWT 12.5%` | Best Shallow (`L1..L4`) `RFFT 12.5%` (`Criterion >= 65%–70%`) | Best Shallow `AC-Only (7/63)` *(vs `11.1%` noise)* | Best Shallow `Centered-Sphere 12.5%` | `Δθ_t` vs Surprisal `Spearman ρ` | High-Surp Literal `ROC-AUC` / `Lift@12.5%` | Pre-Registered Verdict |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for m_key, v in verdicts.items():
-        status = "**PASS**" if v["passes_blueprint_stage0"] else "**HARD KILL**"
+        status = "**PASS**" if v["passes_blueprint_stage0"] else "**FAIL (Falsified)**"
         lines.append(
             f"| `{results[m_key]['model_name']}` | `{v['layer0_rfft_12p5_pct']:.2f}%` | "
             f"`{v['layer0_haar_dwt_12p5_pct']:.2f}%` | "
@@ -794,7 +795,7 @@ def format_markdown_report(results: dict[str, dict], verdicts: dict, total_sec: 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="SphereWave Stage-0 Zero-Training Physics Diagnostic")
+    parser = argparse.ArgumentParser(description="LaSP-KV Stage-0 Zero-Training Spectral and Angular-Velocity Diagnostic")
     parser.add_argument("--contexts-per-split", type=int, default=32)
     parser.add_argument("--seq-len", type=int, default=512)
     parser.add_argument("--window-size", type=int, default=64)
@@ -863,7 +864,7 @@ def main() -> int:
         torch.cuda.empty_cache()
 
     total_sec = perf_counter() - t_start
-    verdicts = evaluate_kill_or_crown_gates(results)
+    verdicts = evaluate_stage0_criteria(results)
 
     payload = {
         "args": vars(args),

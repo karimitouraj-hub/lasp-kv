@@ -1,9 +1,8 @@
-"""Stage 0B — Dual Gate-0 (Gate A + Gate B) 8.0x Head-to-Head Shootout:
-Angle 6A (EntropyMux: Unconstrained Radial-Norm Subspace Slots + Gate-B Literal Bypass)
+"""Stage 0B — 8.0x Out-of-Sample Input-Layer vs. Pre-RoPE KV/MLA Comparison:
+Group 6A (EntropyMux: Unconstrained Radial-Norm Subspace Slots + Literal Anchor Bypass)
 vs.
-Angle 6B (AttnKV-Wave: Zero-Training Pre-RoPE KV / MLA Wave + Gate-B Anchor Pinning)
+Group 6B (AttnKV-Wave: Zero-Training Pre-RoPE KV / MLA Wave + Literal Anchor Pinning)
 
-Strictly read-only on C:\\Users\\karim\\ssd_moe. Zero cloud spend ($0.00).
 Evaluates across 5 domains:
   1. val_prose
   2. val_math
@@ -22,6 +21,7 @@ import argparse
 import gc
 import json
 import math
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -35,14 +35,14 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 from tokenizers import Tokenizer
 
-SSD_MOE_ROOT = Path(r"C:\Users\karim\ssd_moe")
+SPHEREWAVE_ROOT = Path(__file__).resolve().parents[1]
+SSD_MOE_ROOT = Path(os.environ.get("SSD_MOE_ROOT", str(SPHEREWAVE_ROOT.parent / "ssd_moe")))
 sys.path.insert(0, str(SSD_MOE_ROOT))
 
 from ssd_moe.data import VAL_SPLITS, PackedSplit
 from ssd_moe.deepseek import DeepSeekTransformer, _rotate_half, load_pretrained_deepseek
 from ssd_moe.olmoe import OLMoEAttention, OLMoETransformer, load_pretrained_olmoe
 
-SPHEREWAVE_ROOT = Path(r"C:\Users\karim\spherewave")
 sys.path.insert(0, str(SPHEREWAVE_ROOT / "scripts"))
 from run_stage0_physics import classify_vocab_tokens
 
@@ -303,7 +303,7 @@ def select_gate_b_anchors(
     salience_scores: np.ndarray,
     budget_k: int,
 ) -> np.ndarray:
-    """Gate-B Deterministic Anchor Selector (ZERO future query leakage, ZERO Δθ_t digit anti-selection!).
+    """Deterministic Literal Anchor Selector (zero future query leakage, avoiding Δθ_t digit anti-selection).
 
     Priority order inside prefix of length N (selecting strictly `budget_k` sorted indices):
       1. Position 0 (attention sink) and Position N-1 (recency boundary)
@@ -376,7 +376,7 @@ def compress_seq_wave_plus_anchors(
 ) -> Tensor:
     """Zero-training 6B codec on [B, N, D]:
     1. Keep `k_wave_dofs` (e.g. 16) orthonormal RFFT real DOFs across N=256 -> smooth carrier wave.
-    2. Overwrite exact `K_anchor` (e.g. 16) Gate-B anchor positions with their exact uncompressed vectors.
+    2. Overwrite exact `K_anchor` (e.g. 16) literal anchor positions with their exact uncompressed vectors.
     Total stored vectors per sequence = K_anchor + k_wave_dofs = 16 + 16 = 32 = N / 8 (exact 8.000x compression!).
     """
     rec = rfft_lowpass_reconstruct(seq, k_wave_dofs)
@@ -394,7 +394,7 @@ def compress_seq_direct_32slots(
     n_summary_blocks: int = 8,
 ) -> Tensor:
     """Zero-irfft 32-physical-slot KV compressor on [B, N=256, D]:
-    Interleaves `K_anchor = 24` exact Gate-B KV vectors and `8` block-mean summary KV vectors
+    Interleaves `K_anchor = 24` exact anchor KV vectors and `8` block-mean summary KV vectors
     in strict causal position order -> returns [B, 32, D] physical keys/values!
     """
     bsz, n, d = seq.shape
@@ -747,7 +747,7 @@ def run_deepseek_kv_compressed_continuation(
 
 
 # ==============================================================================
-# Angle 6A — EntropyMux Gate-A Frozen-Manifold 32-Slot Optimizer (Zero Cont Leakage!)
+# Group 6A — EntropyMux Frozen-Manifold 32-Slot Optimizer (Zero Continuation Leakage)
 # ==============================================================================
 
 def build_6a_compressed_prefix_slots(
@@ -762,7 +762,7 @@ def build_6a_compressed_prefix_slots(
     clamp_unit_norm: bool,
 ) -> Tensor:
     """Construct strictly K = 32 Layer-0 slots from N = 256 prefix tokens (ZERO sight of continuation/query!):
-      - 16 exact frozen Layer-0 token embeddings selected by Gate B (digits, negations, identifiers, salience)
+      - 16 exact frozen Layer-0 token embeddings selected by the literal anchor selector (digits, negations, identifiers, salience)
       - 16 trainable continuous multiplexed slots (initialized to block means of non-anchor spans),
         interleaved in exact causal position order!
     Optimizes ONLY the 16 continuous slots per sequence for `n_steps` using strictly internal prefix chunks:
@@ -836,7 +836,7 @@ def build_6a_compressed_prefix_slots(
         with torch.no_grad():
             return _assemble_32().detach()
 
-    # Freeze all model weights during Gate-A vector optimization
+    # Freeze all model weights during Layer-0 vector optimization
     req_backup = [p.requires_grad for p in model.parameters()]
     for p in model.parameters():
         p.requires_grad_(False)
@@ -881,7 +881,7 @@ def score_continuation_arm(
     target_ids: Tensor,
     vocab_flags: dict[str, np.ndarray],
 ) -> dict:
-    """Compute exact KL(P_tea || P_stu), NLL, Prefix-Benefit Retained %, and Gate-B Disaggregated Top-1 Match!"""
+    """Compute exact KL(P_tea || P_stu), NLL, Prefix-Benefit Retained %, and Disaggregated Literal Top-1 Match."""
     # Predict target_ids[:, 1:] from positions [:, :-1] so position alignment is identical across all arms
     sl = stu_logits[:, :-1, :].reshape(-1, stu_logits.size(-1))
     tl = tea_logits[:, :-1, :].reshape(-1, tea_logits.size(-1))
@@ -906,7 +906,7 @@ def score_continuation_arm(
         y_np = y.cpu().numpy()
 
     agree_all = float(np.mean(tea_top1 == stu_top1))
-    # Stratify by true target token class (Gate B: Numeric Digits, Negations, Identifiers)
+    # Stratify by true target token class (Numeric Digits, Negations, Identifiers)
     num_m = vocab_flags["is_numeric"][y_np]
     neg_m = vocab_flags["is_negation"][y_np]
     id_m = vocab_flags["is_identifier"][y_np]
@@ -990,7 +990,7 @@ def evaluate_model_head2head(
             tea_logits = kv_cont_fn(model, pre_gpu, cont_gpu, "full_1x", vocab_flags).cpu()
             no_logits = forward_embeds_fn(model, cont_emb).cpu()
 
-            # Arm 1: Discrete Token Pruning 8.0x (keep 32 Gate-B tokens in causal order)
+            # Arm 1: Discrete Token Pruning 8.0x (keep 32 literal-anchor tokens in causal order)
             sal = pre_emb.float().norm(dim=-1).cpu().numpy()
             pruned_ids = np.stack(
                 [pre_np[b, select_gate_b_anchors(pre_np[b], vocab_flags, sal[b], budget_k=32)] for b in range(len(starts))]
@@ -1277,9 +1277,9 @@ def evaluate_model_head2head(
 
 def format_stage0b_markdown(results: dict[str, dict], total_sec: float) -> str:
     lines = [
-        "# Stage 0B — `8.0x` Head-to-Head Report: Angle 6A (`EntropyMux`) vs. Angle 6B (`AttnKV-Wave`)",
+        "# Stage 0B — `8.0x` Out-of-Sample Comparison Report: Group 6A (`EntropyMux`) vs. Group 6B (`AttnKV-Wave`)",
         "",
-        f"- **Total Wall-Clock Time:** `{total_sec:.1f}s` (`$0.00` cloud spend, strictly read-only on `ssd_moe`)",
+        f"- **Total Wall-Clock Time:** `{total_sec:.1f}s` (frozen BF16 checkpoints)",
         "- **Strict `8.000x` Budget:** `256` prefix tokens $\\to$ strictly **`32` active Layer-0 slots (`6A`)** or **`32` stored KV/MLA vectors per layer (`6B`)**",
         "- **Zero Continuation Leakage:** Compressors process *only* the `256`-token prefix; evaluated strictly out-of-sample on unseen `128`-token continuations across `4` domains + `20` multilingual & exact-literal needle probes (`English`, `Persian`, `Arabic`, `Chinese`, `Spanish`, `Code`).",
         "",
@@ -1328,7 +1328,7 @@ def format_stage0b_markdown(results: dict[str, dict], total_sec: float) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Stage 0B — 6A (EntropyMux) vs 6B (AttnKV-Wave) 8x Head-to-Head")
+    parser = argparse.ArgumentParser(description="Stage 0B — Group 6A (EntropyMux) vs Group 6B (AttnKV-Wave) 8x Comparison")
     parser.add_argument("--models", nargs="+", default=["olmoe", "deepseek"], choices=["olmoe", "deepseek"])
     parser.add_argument("--contexts-per-split", type=int, default=8)
     parser.add_argument("--steps-6a-olmoe", type=int, default=80)
